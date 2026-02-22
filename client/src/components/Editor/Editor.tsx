@@ -6,40 +6,42 @@ import { eventBus, IDE_EVENTS } from '../../core/eventBus'
 import { X, FileCode } from 'lucide-react'
 import { webcontainerManager } from '../../webcontainer/webcontainerManager'
 
-const LANG: Record<string, string> = {
-  ts:'typescript',tsx:'typescript',js:'javascript',jsx:'javascript',
-  css:'css',html:'html',json:'json',md:'markdown',py:'python',sh:'shell',yaml:'yaml',yml:'yaml',env:'ini',
+const LANGUAGE_MAP: Record<string, string> = {
+  ts: 'typescript', tsx: 'typescript', js: 'javascript', jsx: 'javascript',
+  css: 'css', html: 'html', json: 'json', md: 'markdown', py: 'python', sh: 'shell', yaml: 'yaml', yml: 'yaml', env: 'ini',
 }
-const DOT: Record<string, string> = {
-  tsx:'#6366f1',ts:'#3b82f6',jsx:'#f59e0b',js:'#eab308',
-  css:'#8b5cf6',html:'#ef4444',json:'#f59e0b',md:'#6b7280',
+
+const FILE_COLOR: Record<string, string> = {
+  tsx: '#6366f1', ts: '#3b82f6', jsx: '#f59e0b', js: '#eab308',
+  css: '#8b5cf6', html: '#ef4444', json: '#f59e0b', md: '#6b7280',
 }
-const ext = (f: string) => f.split('.').pop()?.toLowerCase() ?? ''
-const dotColor = (f: string) => DOT[ext(f)] ?? '#a1a1aa'
-const lang = (f: string) => LANG[ext(f)] ?? 'plaintext'
+
+const getFileExtension = (filePath: string) => filePath.split('.').pop()?.toLowerCase() ?? ''
+const getFileColor = (filePath: string) => FILE_COLOR[getFileExtension(filePath)] ?? '#a1a1aa'
+const getLanguage = (filePath: string) => LANGUAGE_MAP[getFileExtension(filePath)] ?? 'plaintext'
 
 export function Editor() {
   const editorRef = useRef<Monaco.editor.IStandaloneCodeEditor | null>(null)
   const { files, activeFile, openFiles, setActiveFile, closeFile, updateFile } = useIdeStore()
-  const [qo, setQo] = useState(false)
-  const [q, setQ] = useState('')
-  const [sel, setSel] = useState(0)
+  const [showQuickOpen, setShowQuickOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [selectedIndex, setSelectedIndex] = useState(0)
   const inputRef = useRef<HTMLInputElement | null>(null)
 
-  const allPaths = useMemo(() => Object.keys(files).sort(), [files])
-  const results = useMemo(() => {
-    const ql = q.trim().toLowerCase()
-    if (!ql) return allPaths.slice(0, 30)
-    return allPaths.filter(p => p.toLowerCase().includes(ql)).slice(0, 30)
-  }, [allPaths, q])
+  const allFilePaths = useMemo(() => Object.keys(files).sort(), [files])
+  const searchResults = useMemo(() => {
+    const queryLower = searchQuery.trim().toLowerCase()
+    if (!queryLower) return allFilePaths.slice(0, 30)
+    return allFilePaths.filter(p => p.toLowerCase().includes(queryLower)).slice(0, 30)
+  }, [allFilePaths, searchQuery])
 
   useEffect(() => {
-    if (!qo) return
-    setSel(0)
+    if (!showQuickOpen) return
+    setSelectedIndex(0)
     setTimeout(() => inputRef.current?.focus(), 0)
-  }, [qo])
+  }, [showQuickOpen])
 
-  const save = useCallback(async () => {
+  const saveFile = useCallback(async () => {
     if (!activeFile) return
     const content = files[activeFile] ?? ''
     if (webcontainerManager.isReady) {
@@ -49,72 +51,121 @@ export function Editor() {
     }
   }, [activeFile, files])
 
-  const onMount = useCallback((ed: Monaco.editor.IStandaloneCodeEditor, monaco: typeof Monaco) => {
-    editorRef.current = ed
-    try { ed.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => void save()) } catch {}
-    try { ed.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyP, () => setQo(true)) } catch {}
-  }, [save])
+  const onEditorMount = useCallback((editor: Monaco.editor.IStandaloneCodeEditor, monaco: typeof Monaco) => {
+    editorRef.current = editor
+    try { 
+      editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => void saveFile()) 
+    } catch {}
+    try { 
+      editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyP, () => setShowQuickOpen(true)) 
+    } catch {}
+  }, [saveFile])
 
   useEffect(() => {
-    const h = (e: KeyboardEvent) => {
-      const meta = e.metaKey || e.ctrlKey
-      if (!meta) return
-      if (e.key.toLowerCase() === 's') { e.preventDefault(); void save() }
-      if (e.key.toLowerCase() === 'p') { e.preventDefault(); setQo(true) }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const isMetaKey = e.metaKey || e.ctrlKey
+      if (!isMetaKey) return
+      if (e.key.toLowerCase() === 's') { 
+        e.preventDefault()
+        void saveFile() 
+      }
+      if (e.key.toLowerCase() === 'p') { 
+        e.preventDefault()
+        setShowQuickOpen(true) 
+      }
     }
-    window.addEventListener('keydown', h, { capture: true })
-    return () => window.removeEventListener('keydown', h, { capture: true } as any)
-  }, [save])
+    window.addEventListener('keydown', handleKeyDown, { capture: true })
+    return () => window.removeEventListener('keydown', handleKeyDown, { capture: true } as any)
+  }, [saveFile])
 
   useEffect(() => {
     return eventBus.on<{ path: string; line?: number }>(IDE_EVENTS.OPEN_FILE_AT, ({ path, line }) => {
       setActiveFile(path)
       setTimeout(() => {
-        const ed = editorRef.current
-        if (!ed || !line) return
-        try { ed.revealLineInCenter(line); ed.setPosition({ lineNumber: line, column: 1 }); ed.focus() } catch {}
+        const editor = editorRef.current
+        if (!editor || !line) return
+        try { 
+          editor.revealLineInCenter(line)
+          editor.setPosition({ lineNumber: line, column: 1 })
+          editor.focus() 
+        } catch {}
       }, 60)
     })
   }, [setActiveFile])
 
-  const pick = (path: string) => { setActiveFile(path); setQo(false); setQ('') }
+  const selectFile = (path: string) => { 
+    setActiveFile(path)
+    setShowQuickOpen(false)
+    setSearchQuery('') 
+  }
 
-  const QuickOpen = () => (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 bg-black/20 backdrop-blur-sm"
-      onClick={() => { setQo(false); setQ('') }}>
-      <div className="w-[560px] max-w-[90vw] bg-surface rounded-xl shadow-modal overflow-hidden"
+  const QuickOpenDialog = () => (
+    <div 
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 bg-black/30 backdrop-blur-sm"
+      onClick={() => { setShowQuickOpen(false); setSearchQuery('') }}>
+      <div 
+        className="w-[560px] max-w-[90vw] bg-white rounded-xl shadow-2xl overflow-hidden border border-slate-200"
         onClick={e => e.stopPropagation()}>
-        <div className="px-4 py-3 border-b border-line">
-          <input ref={inputRef} value={q} onChange={e => setQ(e.target.value)}
-            placeholder="Buscar arquivo…"
-            className="w-full text-[13px] text-ink bg-transparent outline-none"
+        <div className="px-4 py-3 border-b border-slate-200 bg-slate-50">
+          <input 
+            ref={inputRef} 
+            value={searchQuery} 
+            onChange={e => setSearchQuery(e.target.value)}
+            placeholder="Find file…"
+            className="w-full text-sm text-slate-900 bg-transparent outline-none placeholder-slate-400"
             onKeyDown={e => {
-              if (e.key === 'Escape') { setQo(false); setQ('') }
-              if (e.key === 'ArrowDown') { e.preventDefault(); setSel(s => Math.min(s + 1, results.length - 1)) }
-              if (e.key === 'ArrowUp') { e.preventDefault(); setSel(s => Math.max(0, s - 1)) }
-              if (e.key === 'Enter') { const p = results[sel]; if (p) pick(p) }
+              if (e.key === 'Escape') { 
+                setShowQuickOpen(false)
+                setSearchQuery('') 
+              }
+              if (e.key === 'ArrowDown') { 
+                e.preventDefault()
+                setSelectedIndex(s => Math.min(s + 1, searchResults.length - 1)) 
+              }
+              if (e.key === 'ArrowUp') { 
+                e.preventDefault()
+                setSelectedIndex(s => Math.max(0, s - 1)) 
+              }
+              if (e.key === 'Enter') { 
+                const path = searchResults[selectedIndex]
+                if (path) selectFile(path) 
+              }
             }}
           />
         </div>
         <div className="max-h-72 overflow-y-auto py-1">
-          {results.length === 0
-            ? <p className="px-4 py-6 text-center text-[12px] text-ink-3">Nenhum arquivo encontrado</p>
-            : results.map((p, i) => (
-              <button key={p} onClick={() => pick(p)} onMouseEnter={() => setSel(i)}
-                className={`w-full flex items-center gap-3 px-3 py-2 mx-1 rounded-lg transition-colors text-left ${i === sel ? 'bg-accent-bg' : 'hover:bg-hover'}`}
+          {searchResults.length === 0
+            ? <p className="px-4 py-6 text-center text-sm text-slate-500">No files found</p>
+            : searchResults.map((filePath, i) => (
+              <button 
+                key={filePath} 
+                onClick={() => selectFile(filePath)} 
+                onMouseEnter={() => setSelectedIndex(i)}
+                className={`w-full flex items-center gap-3 px-3 py-2 mx-1 rounded-lg transition-colors text-left ${
+                  i === selectedIndex 
+                    ? 'bg-slate-100' 
+                    : 'hover:bg-slate-50'
+                }`}
                 style={{ width: 'calc(100% - 8px)' }}>
-                <span className="w-2 h-2 rounded-full shrink-0" style={{ background: dotColor(p) }} />
-                <span className={`text-[12px] font-medium ${i === sel ? 'text-accent' : 'text-ink'}`}>
-                  {p.split('/').pop()}
+                <span 
+                  className="w-2 h-2 rounded-full shrink-0" 
+                  style={{ background: getFileColor(filePath) }} 
+                />
+                <span className={`text-sm font-medium ${
+                  i === selectedIndex 
+                    ? 'text-slate-900' 
+                    : 'text-slate-700'
+                }`}>
+                  {filePath.split('/').pop()}
                 </span>
-                <span className="text-[11px] text-ink-3 truncate">{p}</span>
+                <span className="text-xs text-slate-500 truncate">{filePath}</span>
               </button>
             ))
           }
         </div>
-        <div className="px-4 py-2 border-t border-line flex gap-4">
-          {['Enter: abrir', 'Esc: fechar', '↑↓: navegar'].map(h => (
-            <span key={h} className="text-[11px] text-ink-3">{h}</span>
+        <div className="px-4 py-2 border-t border-slate-200 bg-slate-50 flex gap-4">
+          {['Enter: open', 'Esc: close', '↑↓: navigate'].map(hint => (
+            <span key={hint} className="text-xs text-slate-500">{hint}</span>
           ))}
         </div>
       </div>
@@ -122,35 +173,53 @@ export function Editor() {
   )
 
   if (openFiles.length === 0 || !activeFile) return (
-    <div className="flex flex-col items-center justify-center h-full bg-surface gap-3">
-      {qo && <QuickOpen />}
-      <FileCode size={32} className="text-ink-4" />
-      <p className="text-[13px] font-medium text-ink-3">Nenhum arquivo aberto</p>
-      <p className="text-[11px] text-ink-4">Selecione um arquivo ou Ctrl/Cmd + P</p>
+    <div className="flex flex-col items-center justify-center h-full bg-slate-50 gap-3">
+      {showQuickOpen && <QuickOpenDialog />}
+      <FileCode size={32} className="text-slate-400" />
+      <p className="text-sm font-medium text-slate-700">No file open</p>
+      <p className="text-xs text-slate-500">Select a file or press Ctrl/Cmd + P</p>
     </div>
   )
 
   return (
-    <div className="flex flex-col h-full bg-surface">
-      {qo && <QuickOpen />}
+    <div className="flex flex-col h-full bg-white">
+      {showQuickOpen && <QuickOpenDialog />}
 
       {/* Tabs */}
-      <div className="flex items-center overflow-x-auto shrink-0 bg-panel border-b border-line">
-        {openFiles.map(fp => {
-          const fn = fp.split('/').pop() || fp
-          const isActive = fp === activeFile
-          const dc = dotColor(fp)
+      <div className="flex items-center overflow-x-auto shrink-0 bg-white border-b border-slate-200">
+        {openFiles.map(filePath => {
+          const fileName = filePath.split('/').pop() || filePath
+          const isActive = filePath === activeFile
+          const fileColor = getFileColor(filePath)
+          
           return (
-            <div key={fp} onClick={() => setActiveFile(fp)}
-              className={`group flex items-center gap-2 px-4 h-9 shrink-0 cursor-pointer border-r border-line transition-colors ${
-                isActive ? 'bg-surface border-b-2 border-b-accent' : 'text-ink-2 hover:bg-hover'
+            <div 
+              key={filePath} 
+              onClick={() => setActiveFile(filePath)}
+              className={`group flex items-center gap-2 px-4 h-11 shrink-0 cursor-pointer border-r border-slate-200 transition-colors ${
+                isActive 
+                  ? 'bg-white border-b-2' 
+                  : 'text-slate-600 hover:bg-slate-50'
               }`}
-              style={{ borderBottomColor: isActive ? dc : 'transparent' }}>
-              <span className="w-2 h-2 rounded-full shrink-0" style={{ background: dc, opacity: isActive ? 1 : 0.5 }} />
-              <span className={`text-[12px] whitespace-nowrap ${isActive ? 'text-ink font-medium' : 'text-ink-2'}`}>{fn}</span>
-              <button onClick={e => { e.stopPropagation(); closeFile(fp) }}
-                className="opacity-0 group-hover:opacity-100 text-ink-3 hover:text-ink transition-all -mr-1">
-                <X size={11} />
+              style={{ borderBottomColor: isActive ? fileColor : 'transparent' }}>
+              <span 
+                className="w-2 h-2 rounded-full shrink-0" 
+                style={{ background: fileColor, opacity: isActive ? 1 : 0.5 }} 
+              />
+              <span className={`text-sm whitespace-nowrap ${
+                isActive 
+                  ? 'text-slate-900 font-medium' 
+                  : 'text-slate-600'
+              }`}>
+                {fileName}
+              </span>
+              <button 
+                onClick={e => { 
+                  e.stopPropagation()
+                  closeFile(filePath) 
+                }}
+                className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-slate-600 transition-all -mr-1">
+                <X size={14} />
               </button>
             </div>
           )
@@ -158,23 +227,28 @@ export function Editor() {
       </div>
 
       {/* Breadcrumb */}
-      <div className="flex items-center gap-1 px-4 h-7 shrink-0 border-b border-line bg-surface">
-        {activeFile.split('/').map((p, i, arr) => (
-          <span key={i} className="flex items-center gap-1 text-[11px]">
-            {i > 0 && <span className="text-ink-4">›</span>}
-            <span className={i === arr.length - 1 ? 'text-ink-2 font-medium' : 'text-ink-3'}>{p}</span>
+      <div className="flex items-center gap-1 px-4 h-8 shrink-0 border-b border-slate-200 bg-slate-50">
+        {activeFile.split('/').map((part, i, arr) => (
+          <span key={i} className="flex items-center gap-1 text-xs">
+            {i > 0 && <span className="text-slate-400">›</span>}
+            <span className={i === arr.length - 1 ? 'text-slate-700 font-medium' : 'text-slate-500'}>
+              {part}
+            </span>
           </span>
         ))}
       </div>
 
-      {/* Monaco */}
-      <div className="flex-1 min-h-0">
+      {/* Editor */}
+      <div className="flex-1 min-h-0 bg-white">
         <MonacoEditor
           key={activeFile}
-          defaultLanguage={lang(activeFile)}
+          defaultLanguage={getLanguage(activeFile)}
           value={files[activeFile] || ''}
-          onChange={v => { if (activeFile && v !== undefined) updateFile(activeFile, v) }}
-          onMount={onMount}
+          onChange={v => { 
+            if (activeFile && v !== undefined) 
+              updateFile(activeFile, v) 
+          }}
+          onMount={onEditorMount}
           theme="vs"
           options={{
             fontSize: 13,
@@ -191,6 +265,7 @@ export function Editor() {
             smoothScrolling: true,
             padding: { top: 16, bottom: 16 },
             scrollbar: { verticalScrollbarSize: 3, horizontalScrollbarSize: 3 },
+            background: 0xffffff,
           }}
         />
       </div>
