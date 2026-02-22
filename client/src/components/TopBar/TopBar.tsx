@@ -1,5 +1,4 @@
 import { Code2, Download, Eye, LayoutPanelLeft, Undo2, Bot } from 'lucide-react'
-import { Button } from '../ui'
 
 type ViewMode = 'code' | 'split' | 'preview'
 
@@ -57,6 +56,7 @@ export function TopBar({
           onClick={onToggleExplorer}
           className={`topbar-button ${showExplorer ? 'topbar-button-active' : 'topbar-button-inactive'}`}
           title="Toggle explorer"
+          aria-label="Toggle file explorer"
         >
           <LayoutPanelLeft size={16} strokeWidth={1.5} />
         </button>
@@ -70,6 +70,7 @@ export function TopBar({
               key={option.id}
               onClick={() => onViewModeChange(option.id)}
               className={`view-mode-button ${viewMode === option.id ? 'view-mode-button-active' : 'view-mode-button-inactive'}`}
+              aria-pressed={viewMode === option.id}
             >
               {option.icon}
               <span>{option.label}</span>
@@ -80,42 +81,42 @@ export function TopBar({
 
       {/* Right Section - Action Buttons */}
       <div className="topbar-right">
-        <Button
-          size="sm"
-          variant="outline"
-          className="topbar-button-outline"
+        {/* Undo Button */}
+        <button
           onClick={onUndo}
           disabled={!undoAvailable}
+          className="topbar-action-button topbar-undo-button"
+          title="Undo last action"
         >
           <Undo2 size={14} strokeWidth={1.8} />
-          Undo
-        </Button>
+          <span>Undo</span>
+        </button>
 
-        <Button
-          size="sm"
-          variant={autopilotEnabled ? 'accent' : 'outline'}
-          className={autopilotEnabled ? '' : 'topbar-button-outline'}
+        {/* Autopilot Button - Changes color when enabled */}
+        <button
           onClick={onToggleAutopilot}
+          className={`topbar-action-button ${autopilotEnabled ? 'topbar-autopilot-button-active' : 'topbar-autopilot-button'}`}
+          title={autopilotEnabled ? 'Disable Autopilot' : 'Enable Autopilot'}
         >
           <Bot size={14} strokeWidth={1.8} />
-          Autopilot
-          <span className={`w-2 h-2 rounded-full shrink-0 ${autopilotEnabled ? 'bg-green-400' : 'bg-[#d6d2c9]'}`} />
-        </Button>
+          <span>Autopilot</span>
+          <span className={`status-indicator ${autopilotEnabled ? 'active' : 'inactive'}`} />
+        </button>
 
-        <Button
-          size="sm"
-          variant="outline"
-          className="topbar-button-outline topbar-download-button"
+        {/* Download Button */}
+        <button
           onClick={onDownload}
+          className="topbar-action-button topbar-download-button"
+          title="Download project as ZIP"
         >
-          <div className="download-icon-bg">
-            <Download size={14} strokeWidth={2.5} className="download-icon" />
+          <div className="download-icon-wrapper">
+            <Download size={14} strokeWidth={2.5} />
           </div>
           <span>Download</span>
-        </Button>
+        </button>
 
         {/* Status Indicator */}
-        <div className="topbar-status">
+        <div className="topbar-status" title={`Status: ${statusInfo.label}`}>
           <span className={`status-dot ${statusInfo.color} ${statusInfo.pulse ? 'animate-pulse' : ''}`} />
           <span className="status-label">{statusInfo.label}</span>
         </div>
