@@ -847,25 +847,25 @@ export function Chat() {
   return (
     <div className="flex flex-col h-full bg-surface">
       {/* Tab bar */}
-      <div className="flex items-center justify-between h-10 border-b border-line shrink-0 px-1">
-        <div className="flex items-stretch h-full">
+      <div className="flex items-center justify-between h-11 border-b border-line shrink-0 px-2 bg-surface">
+        <div className="flex items-stretch h-full gap-1">
           {(['chat','history'] as const).map(tab => (
             <button key={tab} onClick={() => setActiveTab(tab)}
-              className={`flex items-center gap-1.5 px-3 h-full text-[12px] font-medium border-b-2 transition-colors ${
-                activeTab === tab ? 'text-accent border-accent' : 'text-ink-3 border-transparent hover:text-ink-2'
+              className={`flex items-center gap-1.5 px-3 h-full rounded-t-lg text-[12px] font-semibold transition-all ${
+                activeTab === tab ? 'text-accent bg-accent-bg/70 border-b-2 border-accent' : 'text-ink-3 hover:text-ink-2 hover:bg-hover'
               }`}>
               {tab === 'history' && <History size={13} />}
               {tab === 'chat' ? 'Chat' : 'Histórico'}
             </button>
           ))}
         </div>
-        <div className="pr-2">
+        <div className="pr-1">
           <ExecutionStateBadge state={executionState} complexity={useExecutionStore.getState().context.complexity} />
         </div>
       </div>
 
       {/* Messages */}
-      <div ref={scrollerRef} className="flex-1 overflow-y-auto min-h-0 relative px-3.5 py-3"
+      <div ref={scrollerRef} className="flex-1 overflow-y-auto min-h-0 relative px-4 py-4"
         onScroll={e => {
           if (isProgrammaticScroll.current) return
           const el = e.currentTarget
@@ -879,7 +879,7 @@ export function Chat() {
           const prev = idx > 0 ? messages[idx-1] : null
           const prevIsAnn = prev?.role === 'assistant' && !!(prev.content?.trim()) && (prev.content?.trim().length ?? 0) <= 220 && !(prev.content?.includes('\n\n')) && ((prev as any).fileCards?.length ?? 0) === 0 && ((prev as any).plan?.length ?? 0) === 0
           return (
-            <div key={msg.id} className={isAnn || prevIsAnn ? 'mt-1.5' : 'mt-4'}>
+            <div key={msg.id} className={isAnn || prevIsAnn ? 'mt-2' : 'mt-4'}>
               <MessageBubble message={msg} showThinking={expandedThinking[msg.id] ?? false}
                 onToggleThinking={() => setExpandedThinking(prev => ({ ...prev, [msg.id]: !prev[msg.id] }))}
                 onPickSuggestion={m => sendMessage(m)} />
@@ -902,45 +902,45 @@ export function Chat() {
       </div>
 
       {/* Input */}
-      <div className="px-3 pb-3 pt-2 border-t border-line bg-surface shrink-0">
-        <div className="rounded-xl border border-line bg-surface focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/10 transition-all relative">
+      <div className="px-3.5 pb-4 pt-3 border-t border-line bg-surface shrink-0">
+        <div className="rounded-lg border border-line bg-surface focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/10 focus-within:shadow-card transition-all relative overflow-hidden">
           {attachments.length > 0 && (
-            <div className="px-3 pt-3 flex flex-wrap gap-2">
+            <div className="px-3.5 pt-3 flex flex-wrap gap-2 border-b border-line bg-panel/50">
               {attachments.map(a => (
-                <div key={a.id} className="group relative rounded-lg overflow-hidden shrink-0 border border-line">
+                <div key={a.id} className="group relative rounded-lg overflow-hidden shrink-0 border border-line shadow-xs">
                   {a.kind === 'image' && a.previewUrl
-                    ? <img src={a.previewUrl} alt={a.file.name} className="w-10 h-10 object-cover" />
-                    : <div className="w-10 h-10 flex items-center justify-center text-[10px] text-ink-3 bg-panel">{a.file.name.split('.').pop()?.toUpperCase() || 'FILE'}</div>}
+                    ? <img src={a.previewUrl} alt={a.file.name} className="w-12 h-12 object-cover rounded-md" />
+                    : <div className="w-12 h-12 flex items-center justify-center text-[10px] font-semibold text-accent bg-accent-bg rounded-md">{a.file.name.split('.').pop()?.toUpperCase() || 'FILE'}</div>}
                   <button onClick={() => removeAttachment(a.id)}
-                    className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-ink text-white text-[10px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">×</button>
+                    className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-400 text-white text-[10px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-xs font-bold">×</button>
                 </div>
               ))}
-              <span className="text-[11px] text-ink-3 flex items-center pl-1">{attachments.length}/20</span>
+              <span className="text-[11px] font-medium text-ink-3 flex items-center px-1">{attachments.length}/20</span>
             </div>
           )}
           <textarea ref={textareaRef} value={input} onChange={e => setInput(e.target.value)}
             onKeyDown={handleKeyDown} placeholder="Descreva o que quer criar…" rows={1}
             disabled={!permissions.acceptInput}
-            className="w-full bg-transparent resize-none focus:outline-none px-3.5 pt-3 pb-2 text-[13px] text-ink placeholder:text-ink-4"
-            style={{ minHeight: 44, maxHeight: 160, lineHeight: 1.5 }}
+            className="w-full bg-transparent resize-none focus:outline-none px-3.5 pt-4 pb-3 text-[13px] text-ink placeholder:text-ink-3 font-medium"
+            style={{ minHeight: 48, maxHeight: 160, lineHeight: 1.5 }}
             onInput={e => { const el = e.currentTarget; el.style.height = 'auto'; el.style.height = `${Math.min(el.scrollHeight, 160)}px` }}
           />
-          <div className="flex items-center justify-between px-2.5 pb-2.5">
+          <div className="flex items-center justify-between px-3 pb-3">
             <div className="flex items-center gap-1">
               <input ref={uploadInputRef} type="file" multiple className="hidden" onChange={e => handleFilesSelected(e.target.files)} />
               <button onClick={() => uploadInputRef.current?.click()}
-                className="w-7 h-7 flex items-center justify-center rounded-md text-ink-3 hover:bg-hover hover:text-ink-2 transition-colors">
-                <ImagePlus size={15} />
+                className="w-8 h-8 flex items-center justify-center rounded-lg text-ink-3 hover:bg-accent-bg hover:text-accent transition-all">
+                <ImagePlus size={16} strokeWidth={1.8} />
               </button>
             </div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] text-ink-4">Enter para enviar</span>
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] text-ink-4 font-medium">Enter</span>
               {isLoading
-                ? <button onClick={stop} className="flex items-center justify-center w-7 h-7 rounded-md text-red-400 hover:bg-red-50 transition-colors"><StopCircle size={15} /></button>
+                ? <button onClick={stop} className="flex items-center justify-center w-8 h-8 rounded-lg text-white bg-red-500 hover:bg-red-600 transition-all shadow-xs"><StopCircle size={16} strokeWidth={1.8} /></button>
                 : <button onClick={handleSubmit} disabled={!input.trim()}
-                    className={clsx('flex items-center justify-center w-7 h-7 rounded-md transition-all',
-                      input.trim() ? 'bg-accent text-white hover:bg-accent-2 shadow-xs' : 'bg-active text-ink-4 cursor-not-allowed')}>
-                    <Send size={13} />
+                    className={clsx('flex items-center justify-center w-8 h-8 rounded-lg font-semibold transition-all shadow-xs',
+                      input.trim() ? 'bg-accent text-white hover:bg-accent-2 scale-100' : 'bg-line text-ink-4 cursor-not-allowed')}>
+                    <Send size={15} strokeWidth={2} />
                   </button>
               }
             </div>
