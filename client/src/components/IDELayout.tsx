@@ -107,18 +107,21 @@ export function IDELayout() {
       {/* ── Chat sidebar ── */}
       <aside className="flex flex-col shrink-0 bg-panel border-r border-line" style={{ width: chatW }}>
         {/* Brand */}
-        <div className="flex items-center justify-between h-12 px-4 bg-surface border-b border-line shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-              style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', boxShadow: '0 2px 8px rgba(99,102,241,0.35)' }}>
-              <Zap size={13} color="#fff" strokeWidth={2.5} />
+        <div className="flex items-center justify-between h-14 px-4 bg-surface border-b border-line shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 shadow-card"
+              style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', boxShadow: '0 4px 12px rgba(99,102,241,0.3)' }}>
+              <Zap size={14} color="#fff" strokeWidth={2.5} />
             </div>
-            <span className="font-semibold text-ink tracking-tight text-[13px]">IDE No-Code</span>
+            <div>
+              <span className="font-bold text-ink tracking-tight text-[13px] block">IDE</span>
+              <span className="text-[10px] text-ink-3 font-medium">No-Code</span>
+            </div>
           </div>
           {isRunning && (
-            <div className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-accent-bg border border-accent-border">
+            <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-accent-bg border border-accent-border shadow-xs">
               <Loader2 size={11} className="text-accent animate-spin" />
-              <span className="text-[11px] font-medium text-accent">Processando</span>
+              <span className="text-[10px] font-semibold text-accent">Processando</span>
             </div>
           )}
         </div>
@@ -133,22 +136,22 @@ export function IDELayout() {
       <div className="flex flex-col flex-1 min-w-0 bg-surface">
 
         {/* Toolbar */}
-        <div className="flex items-center gap-2 h-12 px-3 border-b border-line bg-surface shrink-0">
+        <div className="flex items-center gap-3 h-14 px-4 border-b border-line bg-surface shrink-0">
           {/* Explorer toggle */}
           <button onClick={() => setShowExplorer(v => !v)}
-            className={`flex items-center justify-center w-7 h-7 rounded-md transition-colors ${showExplorer ? 'bg-accent-bg text-accent' : 'text-ink-3 hover:bg-hover hover:text-ink-2'}`}>
-            <LayoutPanelLeft size={15} />
+            className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all ${showExplorer ? 'bg-accent-bg text-accent shadow-xs' : 'text-ink-3 hover:bg-hover hover:text-ink-2'}`}>
+            <LayoutPanelLeft size={16} strokeWidth={1.5} />
           </button>
 
           {/* View switcher — pill centered */}
           <div className="flex-1 flex justify-center">
-            <div className="flex items-center gap-0.5 p-1 rounded-lg bg-panel border border-line">
+            <div className="inline-flex items-center gap-1 p-1.5 rounded-lg bg-panel border border-line shadow-xs">
               {views.map(v => (
                 <button key={v.id} onClick={() => setView(v.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-[12px] font-medium transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-semibold transition-all ${
                     view === v.id
-                      ? 'bg-surface text-ink shadow-xs border border-line'
-                      : 'text-ink-3 hover:text-ink-2'
+                      ? 'bg-surface text-ink shadow-card border border-line'
+                      : 'text-ink-3 hover:text-ink-2 hover:bg-hover'
                   }`}>
                   {v.icon}{v.label}
                 </button>
@@ -159,27 +162,27 @@ export function IDELayout() {
           {/* Actions */}
           <div className="flex items-center gap-2">
             <button onClick={() => void undoLast()} disabled={!undoStack?.length}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium border border-line bg-surface text-ink-2 hover:bg-hover hover:border-line-2 disabled:opacity-30 transition-all">
-              <Undo2 size={12} /> Undo
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-semibold border border-line bg-surface text-ink-2 hover:bg-hover hover:border-line-2 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs">
+              <Undo2 size={13} strokeWidth={1.8} /> Desfazer
             </button>
             <button onClick={() => setAutopilotEnabled(!autopilotEnabled)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium border transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-semibold border transition-all shadow-xs ${
                 autopilotEnabled
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
                   : 'bg-surface border-line text-ink-2 hover:bg-hover hover:border-line-2'
               }`}>
-              <Bot size={12} /> Autopilot
-              <span className={`w-1.5 h-1.5 rounded-full ${autopilotEnabled ? 'bg-emerald-400' : 'bg-ink-4'}`} />
+              <Bot size={13} strokeWidth={1.8} /> Autopilot
+              <span className={`w-2 h-2 rounded-full shrink-0 ${autopilotEnabled ? 'bg-emerald-500' : 'bg-ink-4'}`} />
             </button>
             <button onClick={downloadZip}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium border border-line bg-surface text-ink-2 hover:bg-hover hover:border-line-2 transition-all">
-              <Download size={12} /> Baixar ZIP
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-semibold border border-line bg-surface text-ink-2 hover:bg-hover hover:border-line-2 transition-all shadow-xs">
+              <Download size={13} strokeWidth={1.8} /> Download
             </button>
 
             {/* Status */}
             <div className="flex items-center gap-2 pl-3 border-l border-line">
-              <span className={`w-2 h-2 rounded-full shrink-0 ${s.color} ${s.pulse ? 'animate-pulse-slow' : ''}`} />
-              <span className="text-[12px] font-medium text-ink-2">{s.label}</span>
+              <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${s.color} ${s.pulse ? 'animate-pulse-slow' : ''} shadow-xs`} />
+              <span className="text-[12px] font-semibold text-ink-2">{s.label}</span>
             </div>
           </div>
         </div>

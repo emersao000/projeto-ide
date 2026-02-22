@@ -135,13 +135,13 @@ export default function App() {
 
   if (appState === 'error' && !loadingTemplate) {
     return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center text-white">
+      <div className="min-h-screen bg-surface flex items-center justify-center p-4">
         <div className="text-center max-w-md">
-          <div className="text-5xl mb-4">⚠️</div>
-          <h2 className="text-xl font-semibold mb-2">Falha ao inicializar</h2>
-          <p className="text-gray-400 text-sm mb-4">{error}</p>
-          <p className="text-gray-600 text-xs mb-4">Verifique se o servidor está rodando em localhost:3001</p>
-          <button onClick={() => window.location.reload()} className="px-4 py-2 bg-blue-600 rounded-lg text-sm hover:bg-blue-700">
+          <div className="w-16 h-16 rounded-2xl bg-red-50 flex items-center justify-center text-4xl mx-auto mb-4 shadow-xs">⚠️</div>
+          <h2 className="text-2xl font-bold text-ink mb-2">Falha ao inicializar</h2>
+          <p className="text-ink-2 text-sm mb-4">{error}</p>
+          <p className="text-ink-3 text-xs mb-6">Verifique se o servidor está rodando em localhost:3001</p>
+          <button onClick={() => window.location.reload()} className="px-4 py-2.5 bg-accent text-white rounded-lg text-sm font-medium hover:bg-accent-2 shadow-xs transition-all">
             Tentar novamente
           </button>
         </div>
@@ -151,10 +151,12 @@ export default function App() {
 
   if (appState === 'booting') {
     return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center">
-        <div className="flex items-center gap-3 text-white">
-          <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-          <span className="text-sm text-gray-400">Iniciando IDE...</span>
+      <div className="min-h-screen bg-surface flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-accent to-violet-600 flex items-center justify-center shadow-xs">
+            <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+          </div>
+          <span className="text-sm text-ink-2 font-medium">Iniciando IDE...</span>
         </div>
       </div>
     )
@@ -162,40 +164,71 @@ export default function App() {
 
   if (appState === 'select-template') {
     return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center p-6">
-        <div className="w-full max-w-lg">
-          <div className="text-center mb-8">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-violet-600 mx-auto mb-4 flex items-center justify-center text-3xl">⚡</div>
-            <h1 className="text-2xl font-bold text-white mb-1">IDE No-Code</h1>
-            <p className="text-gray-400 text-sm">Escolha um template para começar</p>
+      <div className="min-h-screen bg-gradient-to-br from-surface via-panel to-surface flex items-center justify-center p-6">
+        <div className="w-full max-w-2xl">
+          {/* Header */}
+          <div className="text-center mb-12">
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent to-violet-600 flex items-center justify-center text-xl shadow-card" style={{ boxShadow: '0 4px 12px rgba(99,102,241,0.3)' }}>⚡</div>
+              <h1 className="text-3xl font-bold text-ink">IDE No-Code</h1>
+            </div>
+            <p className="text-ink-2 text-base">Escolha um template para começar seu projeto</p>
           </div>
 
-          <div className="space-y-3">
+          {/* Templates grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
             {TEMPLATES.map(t => (
               <button
                 key={t.id}
                 onClick={() => loadTemplate(t.id)}
                 disabled={!!loadingTemplate}
-                className="w-full flex items-center gap-4 p-4 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 rounded-xl transition-all text-left disabled:opacity-60 disabled:cursor-not-allowed"
+                className="group flex flex-col items-start gap-3 p-6 bg-surface hover:bg-hover border border-line hover:border-accent hover:shadow-card rounded-2xl transition-all text-left disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-surface disabled:hover:border-line disabled:hover:shadow-none"
               >
-                <span className="text-3xl shrink-0">{t.icon}</span>
-                <div className="flex-1 min-w-0">
-                  <div className="font-medium text-white text-sm">{t.name}</div>
-                  <div className="text-xs text-gray-400 mt-0.5">{t.desc}</div>
+                {/* Icon and badge */}
+                <div className="flex items-center justify-between w-full">
+                  <span className="text-4xl shrink-0 group-hover:scale-110 transition-transform">{t.icon}</span>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent-bg text-accent border border-accent-border">
+                    {t.desc}
+                  </span>
                 </div>
+
+                {/* Content */}
+                <div className="flex-1 min-w-0 flex flex-col gap-1">
+                  <h3 className="font-semibold text-ink text-sm leading-tight">{t.name}</h3>
+                  <p className="text-xs text-ink-3">Perfeito para iniciar seu projeto com este stack</p>
+                </div>
+
+                {/* Loading state */}
                 {loadingTemplate === t.id && (
-                  <div className="flex flex-col items-end gap-1">
-                    <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                    <span className="text-xs text-gray-500">{STEP_LABELS[setupStep]}</span>
+                  <div className="w-full">
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-4 h-4 rounded-full border-2 border-accent border-t-transparent animate-spin" />
+                      <span className="text-xs font-medium text-ink-2">{STEP_LABELS[setupStep]}</span>
+                    </div>
+                    <div className="h-1 bg-panel rounded-full overflow-hidden">
+                      <div className="h-full bg-gradient-to-r from-accent to-violet-500 animate-pulse" />
+                    </div>
                   </div>
+                )}
+
+                {/* Hover indicator */}
+                {!loadingTemplate && (
+                  <div className="text-accent-2 group-hover:translate-x-1 transition-transform">→</div>
                 )}
               </button>
             ))}
           </div>
 
+          {/* Info banner */}
           {!wcAvailable && (
-            <div className="mt-4 p-3 bg-yellow-900/30 border border-yellow-700/50 rounded-lg text-xs text-yellow-400">
-              ⚠️ WebContainer requer headers COOP/COEP. O preview pode não funcionar automaticamente — mas o editor e o chat funcionam normalmente.
+            <div className="p-4 bg-amber-50 border border-amber-100 rounded-xl">
+              <div className="flex gap-3">
+                <span className="text-lg shrink-0">⚠️</span>
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-amber-900 mb-1">WebContainer não disponível</p>
+                  <p className="text-xs text-amber-700">O preview pode não funcionar automaticamente neste ambiente, mas o editor e chat funcionam normalmente.</p>
+                </div>
+              </div>
             </div>
           )}
         </div>
