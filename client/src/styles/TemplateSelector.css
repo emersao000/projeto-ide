@@ -1,0 +1,194 @@
+/* ──────────────────────────────────────────────────────────────────── */
+/* Template Selector Styles - Lovable inspired */
+/* ──────────────────────────────────────────────────────────────────── */
+
+.template-card {
+  @apply flex flex-col items-start gap-3 p-6 border rounded-2xl transition-all text-left;
+}
+
+.template-card-icon {
+  @apply text-4xl shrink-0 transition-transform;
+}
+
+.template-card:hover .template-card-icon {
+  @apply scale-110;
+}
+
+.template-badge {
+  @apply text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border;
+}
+
+.template-title {
+  @apply font-semibold text-sm leading-tight;
+}
+
+.template-description {
+  @apply text-xs;
+}
+
+.template-loading {
+  @apply w-full;
+}
+
+.template-loading-spinner {
+  @apply w-4 h-4 rounded-full border-2 border-t-transparent animate-spin;
+}
+
+.template-progress {
+  @apply h-1 rounded-full overflow-hidden mt-2;
+}
+
+.template-hover-arrow {
+  @apply transition-transform;
+}
+
+.template-card:hover .template-hover-arrow {
+  @apply translate-x-1;
+}
+
+/* ──────────────────────────────────────────────────────────────────── */
+/* React + TypeScript + Tailwind */
+/* ──────────────────────────────────────────────────────────────────── */
+
+.template-react {
+  @apply bg-gradient-to-br from-[#e0e7ff] to-[#dbeafe] hover:from-[#c7d2fe] hover:to-[#bfdbfe];
+  @apply border-[#a5b4fc] hover:border-[#818cf8] hover:shadow-lg;
+}
+
+.template-react .template-badge {
+  @apply bg-[#6366f1] text-white border-[#6366f1];
+}
+
+.template-react .template-title {
+  @apply text-[#1e40af];
+}
+
+.template-react .template-description {
+  @apply text-[#1e3a8a];
+}
+
+.template-react .template-loading-spinner {
+  @apply border-[#6366f1];
+}
+
+.template-react .template-progress {
+  @apply bg-[#dbeafe];
+}
+
+.template-react .template-progress > div {
+  @apply bg-gradient-to-r from-[#6366f1] to-[#a78bfa];
+}
+
+.template-react .template-hover-arrow {
+  @apply text-[#4f46e5];
+}
+
+/* ──────────────────────────────────────────────────────────────────── */
+/* Vue 3 + TypeScript + Tailwind */
+/* ──────────────────────────────────────────────────────────────────── */
+
+.template-vue {
+  @apply bg-gradient-to-br from-[#dcfce7] to-[#d1fae5] hover:from-[#bbf7d0] hover:to-[#a7f3d0];
+  @apply border-[#86efac] hover:border-[#22c55e] hover:shadow-lg;
+}
+
+.template-vue .template-badge {
+  @apply bg-[#10b981] text-white border-[#10b981];
+}
+
+.template-vue .template-title {
+  @apply text-[#065f46];
+}
+
+.template-vue .template-description {
+  @apply text-[#047857];
+}
+
+.template-vue .template-loading-spinner {
+  @apply border-[#10b981];
+}
+
+.template-vue .template-progress {
+  @apply bg-[#d1fae5];
+}
+
+.template-vue .template-progress > div {
+  @apply bg-gradient-to-r from-[#10b981] to-[#34d399];
+}
+
+.template-vue .template-hover-arrow {
+  @apply text-[#059669];
+}
+
+/* ──────────────────────────────────────────────────────────────────── */
+/* Vanilla JavaScript */
+/* ──────────────────────────────────────────────────────────────────── */
+
+.template-vanilla {
+  @apply bg-gradient-to-br from-[#fef3c7] to-[#fde68a] hover:from-[#fcd34d] hover:to-[#fbbf24];
+  @apply border-[#fcd34d] hover:border-[#f59e0b] hover:shadow-lg;
+}
+
+.template-vanilla .template-badge {
+  @apply bg-[#f59e0b] text-white border-[#f59e0b];
+}
+
+.template-vanilla .template-title {
+  @apply text-[#92400e];
+}
+
+.template-vanilla .template-description {
+  @apply text-[#78350f];
+}
+
+.template-vanilla .template-loading-spinner {
+  @apply border-[#f59e0b];
+}
+
+.template-vanilla .template-progress {
+  @apply bg-[#fde68a];
+}
+
+.template-vanilla .template-progress > div {
+  @apply bg-gradient-to-r from-[#f59e0b] to-[#fbbf24];
+}
+
+.template-vanilla .template-hover-arrow {
+  @apply text-[#d97706];
+}
+
+/* ──────────────────────────────────────────────────────────────────── */
+/* Disabled State */
+/* ──────────────────────────────────────────────────────────────────── */
+
+.template-card:disabled,
+.template-card[disabled] {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.template-card:disabled:hover,
+.template-card[disabled]:hover {
+  @apply shadow-none;
+}
+
+/* ──────────────────────────────────────────────────────────────────── */
+/* Responsive Design */
+/* ──────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .template-card {
+    @apply p-4 gap-2;
+  }
+
+  .template-icon {
+    @apply text-3xl;
+  }
+
+  .template-title {
+    @apply text-xs;
+  }
+
+  .template-description {
+    @apply text-[10px];
+  }
+}

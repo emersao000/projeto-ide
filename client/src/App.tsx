@@ -7,14 +7,15 @@ import { useTerminalStore } from './store/terminalStore'
 import { buildFileTree, buildFileSystemTree } from './webcontainer/fileSystem'
 import { webcontainerManager } from './webcontainer/webcontainerManager'
 import { memoryStore } from './core/memoryStore'
+import './styles/TemplateSelector.css'
 
 type AppState = 'booting' | 'select-template' | 'ready' | 'error'
 type SetupStep = 'idle' | 'mounting' | 'installing' | 'starting' | 'done' | 'error'
 
 const TEMPLATES = [
-  { id: 'react-ts-tailwind', name: 'React + TypeScript + Tailwind', icon: '⚛️', desc: 'Recomendado' },
-  { id: 'vue-ts-tailwind', name: 'Vue 3 + TypeScript + Tailwind', icon: '💚', desc: 'Framework Vue' },
-  { id: 'vanilla-js', name: 'Vanilla JavaScript', icon: '🟡', desc: 'HTML, CSS e JS puro' },
+  { id: 'react-ts-tailwind', name: 'React + TypeScript + Tailwind', icon: '⚛️', desc: 'Recomendado', colorClass: 'template-react' },
+  { id: 'vue-ts-tailwind', name: 'Vue 3 + TypeScript + Tailwind', icon: '💚', desc: 'Framework Vue', colorClass: 'template-vue' },
+  { id: 'vanilla-js', name: 'Vanilla JavaScript', icon: '🟡', desc: 'HTML, CSS e JS puro', colorClass: 'template-vanilla' },
 ]
 
 const STEP_LABELS: Record<SetupStep, string> = {
@@ -182,38 +183,38 @@ export default function App() {
                 key={t.id}
                 onClick={() => loadTemplate(t.id)}
                 disabled={!!loadingTemplate}
-                className="group flex flex-col items-start gap-3 p-6 bg-surface hover:bg-hover border border-line hover:border-accent hover:shadow-card rounded-2xl transition-all text-left disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-surface disabled:hover:border-line disabled:hover:shadow-none"
+                className={`template-card ${t.colorClass}`}
               >
                 {/* Icon and badge */}
                 <div className="flex items-center justify-between w-full">
-                  <span className="text-4xl shrink-0 group-hover:scale-110 transition-transform">{t.icon}</span>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent-bg text-accent border border-accent-border">
+                  <span className="template-card-icon">{t.icon}</span>
+                  <span className="template-badge">
                     {t.desc}
                   </span>
                 </div>
 
                 {/* Content */}
                 <div className="flex-1 min-w-0 flex flex-col gap-1">
-                  <h3 className="font-semibold text-ink text-sm leading-tight">{t.name}</h3>
-                  <p className="text-xs text-ink-3">Perfeito para iniciar seu projeto com este stack</p>
+                  <h3 className="template-title">{t.name}</h3>
+                  <p className="template-description">Perfeito para iniciar seu projeto com este stack</p>
                 </div>
 
                 {/* Loading state */}
                 {loadingTemplate === t.id && (
-                  <div className="w-full">
+                  <div className="template-loading">
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="w-4 h-4 rounded-full border-2 border-accent border-t-transparent animate-spin" />
+                      <div className="template-loading-spinner" />
                       <span className="text-xs font-medium text-ink-2">{STEP_LABELS[setupStep]}</span>
                     </div>
-                    <div className="h-1 bg-panel rounded-full overflow-hidden">
-                      <div className="h-full bg-gradient-to-r from-accent to-violet-500 animate-pulse" />
+                    <div className="template-progress">
+                      <div className="h-full animate-pulse" />
                     </div>
                   </div>
                 )}
 
                 {/* Hover indicator */}
                 {!loadingTemplate && (
-                  <div className="text-accent-2 group-hover:translate-x-1 transition-transform">→</div>
+                  <div className="template-hover-arrow">→</div>
                 )}
               </button>
             ))}
