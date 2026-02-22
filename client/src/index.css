@@ -68,15 +68,15 @@
   .monaco-editor,
   .monaco-editor .margin,
   .monaco-editor-background {
-    background-color: #1e1e1e !important;
+    background-color: #fbfaf7 !important;
   }
 
   .monaco-editor .line-numbers {
-    color: #4b5563 !important;
+    color: #a6a095 !important;
   }
 
   .monaco-editor .current-line {
-    background-color: #2a2d2e !important;
+    background-color: #f5f5f2 !important;
   }
 
   /* XTerm Terminal */
@@ -86,15 +86,15 @@
 
   .xterm-viewport {
     overflow-y: auto !important;
-    background: #1e1e1e !important;
+    background: #fbfaf7 !important;
   }
 
   .xterm-screen {
-    background: #1e1e1e !important;
+    background: #fbfaf7 !important;
   }
 
   .xterm-cursor {
-    background-color: #aeafad !important;
+    background-color: #2d2a26 !important;
   }
 
   /* Input styling */

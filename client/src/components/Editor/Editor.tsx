@@ -173,20 +173,20 @@ export function Editor() {
   )
 
   if (openFiles.length === 0 || !activeFile) return (
-    <div className="flex flex-col items-center justify-center h-full bg-[#1e1e1e] gap-3">
+    <div className="flex flex-col items-center justify-center h-full bg-[#f5f5f2] gap-3">
       {showQuickOpen && <QuickOpenDialog />}
-      <FileCode size={32} className="text-[#3d3a35]" />
+      <FileCode size={32} className="text-[#d6d2c9]" />
       <p className="text-sm font-medium text-[#8c8579]">No file open</p>
-      <p className="text-xs text-[#5c574f]">Select a file or press Ctrl/Cmd + P</p>
+      <p className="text-xs text-[#a6a095]">Select a file or press Ctrl/Cmd + P</p>
     </div>
   )
 
   return (
-    <div className="flex flex-col h-full bg-[#1e1e1e]">
+    <div className="flex flex-col h-full bg-[#fbfaf7]">
       {showQuickOpen && <QuickOpenDialog />}
 
       {/* Tabs */}
-      <div className="flex items-center overflow-x-auto shrink-0 bg-[#252526] border-b border-[#1e1e1e]">
+      <div className="flex items-center overflow-x-auto shrink-0 bg-[#fbfaf7] border-b border-[#e6e2d6]">
         {openFiles.map(filePath => {
           const fileName = filePath.split('/').pop() || filePath
           const isActive = filePath === activeFile
@@ -196,19 +196,20 @@ export function Editor() {
             <div
               key={filePath}
               onClick={() => setActiveFile(filePath)}
-              className={`group flex items-center gap-2 px-4 h-10 shrink-0 cursor-pointer border-r border-[#1e1e1e] transition-colors ${
+              className={`group flex items-center gap-2 px-4 h-10 shrink-0 cursor-pointer border-r border-[#e6e2d6] transition-colors ${
                 isActive
-                  ? 'bg-[#1e1e1e]'
-                  : 'text-[#969696] hover:bg-[#2a2d2e]'
-              }`}>
+                  ? 'bg-[#f5f5f2] border-b-2'
+                  : 'text-[#8c8579] hover:bg-[#f5f5f0]'
+              }`}
+              style={{ borderBottomColor: isActive ? fileColor : 'transparent' }}>
               <span
                 className="w-1.5 h-1.5 rounded-full shrink-0"
                 style={{ background: fileColor, opacity: isActive ? 1 : 0.5 }}
               />
               <span className={`text-[13px] whitespace-nowrap ${
                 isActive
-                  ? 'text-[#cccccc]'
-                  : 'text-[#969696]'
+                  ? 'text-[#2d2a26] font-semibold'
+                  : 'text-[#8c8579]'
               }`}>
                 {fileName}
               </span>
@@ -217,7 +218,7 @@ export function Editor() {
                   e.stopPropagation()
                   closeFile(filePath)
                 }}
-                className="opacity-0 group-hover:opacity-100 text-[#969696] hover:text-[#cccccc] transition-all -mr-1">
+                className="opacity-0 group-hover:opacity-100 text-[#a6a095] hover:text-[#2d2a26] transition-all -mr-1">
                 <X size={14} />
               </button>
             </div>
@@ -226,11 +227,11 @@ export function Editor() {
       </div>
 
       {/* Breadcrumb */}
-      <div className="flex items-center gap-1 px-4 h-8 shrink-0 border-b border-[#1e1e1e] bg-[#1e1e1e]">
+      <div className="flex items-center gap-1 px-4 h-8 shrink-0 border-b border-[#e6e2d6] bg-[#fbfaf7]">
         {activeFile.split('/').map((part, i, arr) => (
           <span key={i} className="flex items-center gap-1 text-[11px]">
-            {i > 0 && <span className="text-[#676767]">›</span>}
-            <span className={i === arr.length - 1 ? 'text-[#cccccc] font-medium' : 'text-[#8c8c8c]'}>
+            {i > 0 && <span className="text-[#a6a095]">›</span>}
+            <span className={i === arr.length - 1 ? 'text-[#2d2a26] font-medium' : 'text-[#8c8579]'}>
               {part}
             </span>
           </span>
@@ -238,7 +239,7 @@ export function Editor() {
       </div>
 
       {/* Editor */}
-      <div className="flex-1 min-h-0 bg-[#1e1e1e]">
+      <div className="flex-1 min-h-0 bg-[#fbfaf7]">
         <MonacoEditor
           key={activeFile}
           defaultLanguage={getLanguage(activeFile)}
@@ -248,7 +249,7 @@ export function Editor() {
               updateFile(activeFile, v)
           }}
           onMount={onEditorMount}
-          theme="vs-dark"
+          theme="vs"
           options={{
             fontSize: 13,
             fontFamily: "'JetBrains Mono', 'Cascadia Code', monospace",
