@@ -1,0 +1,110 @@
+/* ──────────────────────────────────────────────────────────────────── */
+/* TopBar Component Styles */
+/* ──────────────────────────────────────────────────────────────────── */
+
+.topbar-container {
+  @apply flex items-center gap-3 h-14 px-4 border-b border-[#e6e2d6] bg-[#fbfaf7] shrink-0;
+}
+
+/* Left Section */
+.topbar-left {
+  @apply flex items-center;
+}
+
+.topbar-button {
+  @apply flex items-center justify-center w-8 h-8 rounded-lg transition-all;
+}
+
+.topbar-button-active {
+  @apply bg-[#efeee8] text-[#2d2a26];
+}
+
+.topbar-button-inactive {
+  @apply text-[#a6a095] hover:bg-[#efeee8] hover:text-[#5c574f];
+}
+
+/* Center Section - View Mode Selector */
+.topbar-center {
+  @apply flex-1 flex justify-center;
+}
+
+.view-mode-group {
+  @apply inline-flex items-center gap-1 p-1 rounded-xl bg-[#efeee8] border border-[#e6e2d6]/50;
+}
+
+.view-mode-button {
+  @apply flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all;
+}
+
+.view-mode-button-active {
+  @apply bg-white text-[#2d2a26] shadow-sm border border-[#e6e2d6];
+}
+
+.view-mode-button-inactive {
+  @apply text-[#8c8579] hover:text-[#2d2a26] hover:bg-[#f5f5f2];
+}
+
+/* Right Section */
+.topbar-right {
+  @apply flex items-center gap-2;
+}
+
+.topbar-button-outline {
+  @apply border-[#e6e2d6] text-[#5c574f] hover:bg-[#f5f5f2];
+}
+
+.topbar-download-button {
+  @apply overflow-hidden relative;
+}
+
+.topbar-download-button::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent;
+  transform: translateX(-100%);
+  transition: transform 1s;
+}
+
+.topbar-download-button:hover::before {
+  transform: translateX(100%);
+}
+
+.download-icon-bg {
+  @apply p-1 rounded bg-[#f5f5f2] group-hover:bg-[#efeee8] transition-colors mr-1 relative;
+}
+
+.download-icon {
+  @apply text-[#2d2a26];
+}
+
+/* Status Indicator */
+.topbar-status {
+  @apply flex items-center gap-2 pl-3 border-l border-[#e6e2d6];
+}
+
+.status-dot {
+  @apply w-2.5 h-2.5 rounded-full shrink-0;
+}
+
+.status-label {
+  @apply text-[10px] font-bold uppercase tracking-wider text-[#8c8579];
+}
+
+/* Action Buttons Group */
+.action-buttons-group {
+  @apply flex items-center gap-2;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .topbar-container {
+    @apply px-3 gap-2;
+  }
+
+  .topbar-download-button span {
+    @apply hidden;
+  }
+
+  .action-buttons-group {
+    @apply gap-1;
+  }
+}

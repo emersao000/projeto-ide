@@ -4,6 +4,7 @@ import { FileExplorer } from './FileExplorer/FileExplorer'
 import { Editor } from './Editor/Editor'
 import { Terminal } from './Terminal/Terminal'
 import { Preview } from './Preview/Preview'
+import { TopBar } from './TopBar'
 import { useIdeStore } from '../store/ideStore'
 import { useAgentStore } from '../store/agentStore'
 import { useFilesystemSync } from '../hooks/useFilesystemSync'
@@ -12,8 +13,8 @@ import { fileWatcher } from '../core/fileWatcher'
 import { memoryStore } from '../core/memoryStore'
 import { eventBus, IDE_EVENTS } from '../core/eventBus'
 import type { FileChange } from '../types/ai'
-import { Code2, Download, Eye, LayoutPanelLeft, Loader2, Undo2, Bot, Zap } from 'lucide-react'
-import { Button, Badge } from './ui'
+import { Loader2, Zap } from 'lucide-react'
+import { Badge } from './ui'
 
 type ViewMode = 'code' | 'split' | 'preview'
 
@@ -104,20 +105,6 @@ export function IDELayout() {
     }
   }
 
-  const statusConfig: Record<string, { color: string; label: string; pulse: boolean }> = {
-    booting: { color: 'bg-amber-400', label: 'Booting', pulse: true },
-    building: { color: 'bg-slate-900', label: 'Building', pulse: true },
-    ready: { color: 'bg-green-500', label: 'Ready', pulse: false },
-    error: { color: 'bg-red-500', label: 'Error', pulse: false },
-  }
-  const statusInfo = statusConfig[status] || statusConfig.ready
-
-  const viewOptions: { id: ViewMode; icon: React.ReactNode; label: string }[] = [
-    { id: 'code', icon: <Code2 size={14} strokeWidth={2.5} />, label: 'Code' },
-    { id: 'split', icon: <LayoutPanelLeft size={14} strokeWidth={2.5} />, label: 'Split' },
-    { id: 'preview', icon: <Eye size={14} strokeWidth={2.5} />, label: 'Preview' },
-  ]
-
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-[#f5f5f2]">
       {/* Chat Sidebar */}
@@ -155,86 +142,19 @@ export function IDELayout() {
 
       {/* Main IDE */}
       <div className="flex flex-col flex-1 min-w-0 bg-[#fbfaf7]">
-        {/* Toolbar */}
-        <div className="flex items-center gap-3 h-14 px-4 border-b border-[#e6e2d6] bg-[#fbfaf7] shrink-0">
-          {/* Explorer Toggle */}
-          <button
-            onClick={() => setShowExplorer(v => !v)}
-            className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all ${
-              showExplorer
-                ? 'bg-[#efeee8] text-[#2d2a26]'
-                : 'text-[#a6a095] hover:bg-[#efeee8] hover:text-[#5c574f]'
-            }`}
-          >
-            <LayoutPanelLeft size={16} strokeWidth={1.5} />
-          </button>
-
-          {/* View Mode Selector */}
-          <div className="flex-1 flex justify-center">
-            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#efeee8] border border-[#e6e2d6]/50">
-              {viewOptions.map(option => (
-                <button
-                  key={option.id}
-                  onClick={() => setViewMode(option.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                    viewMode === option.id
-                      ? 'bg-white text-[#2d2a26] shadow-sm border border-[#e6e2d6]'
-                      : 'text-[#8c8579] hover:text-[#2d2a26] hover:bg-[#f5f5f2]'
-                  }`}
-                >
-                  {option.icon}
-                  {option.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Actions */}
-          <div className="flex items-center gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              className="border-[#e6e2d6] text-[#5c574f] hover:bg-[#f5f5f2]"
-              onClick={() => void undoLast()}
-              disabled={!undoStack?.length}
-            >
-              <Undo2 size={14} strokeWidth={1.8} />
-              Undo
-            </Button>
-
-            <Button
-              size="sm"
-              variant={autopilotEnabled ? 'primary' : 'outline'}
-              className={autopilotEnabled ? '' : 'border-[#e6e2d6] text-[#5c574f] hover:bg-[#f5f5f2]'}
-              onClick={() => setAutopilotEnabled(!autopilotEnabled)}
-            >
-              <Bot size={14} strokeWidth={1.8} />
-              Autopilot
-              <span className={`w-2 h-2 rounded-full shrink-0 ${autopilotEnabled ? 'bg-green-400' : 'bg-[#d6d2c9]'}`} />
-            </Button>
-
-            <Button
-              size="sm"
-              variant="outline"
-              className="border-[#e6e2d6] text-[#5c574f] hover:bg-[#f5f5f2] group overflow-hidden relative"
-              onClick={downloadZip}
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-              <div className="p-1 rounded bg-[#f5f5f2] group-hover:bg-[#efeee8] transition-colors mr-1 relative">
-                <Download size={14} strokeWidth={2.5} className="text-[#2d2a26]" />
-              </div>
-              <span className="relative">Download</span>
-            </Button>
-
-            {/* Status */}
-            <div className="flex items-center gap-2 pl-3 border-l border-[#e6e2d6]">
-              <span
-                className={`w-2.5 h-2.5 rounded-full shrink-0 ${statusInfo.color} ${statusInfo.pulse ? 'animate-pulse' : ''}`}
-              />
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#8c8579]">{statusInfo.label}</span>
-            </div>
-          </div>
-        </div>
+        {/* TopBar with Lovable-style buttons */}
+        <TopBar
+          showExplorer={showExplorer}
+          onToggleExplorer={() => setShowExplorer(v => !v)}
+          viewMode={viewMode}
+          onViewModeChange={setViewMode}
+          onUndo={() => void undoLast()}
+          undoAvailable={!!undoStack?.length}
+          autopilotEnabled={autopilotEnabled}
+          onToggleAutopilot={() => setAutopilotEnabled(!autopilotEnabled)}
+          onDownload={downloadZip}
+          status={status}
+        />
 
         {/* Content */}
         <div className="flex flex-1 min-h-0 bg-[#f5f5f2]">
