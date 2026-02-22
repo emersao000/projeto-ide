@@ -73,38 +73,38 @@ function FileCard({ card, index }: { card: FileChatCard; index: number }) {
 
   return (
     <div className="file-card-in" style={{ animationDelay: `${index * 45}ms` }}>
-      <Card variant="default" className={clsx('overflow-hidden cursor-pointer transition-colors', isOpen && 'ring-2 ring-slate-400')}>
+      <div className={clsx('overflow-hidden cursor-pointer transition-all bg-[#fbfaf7] border border-[#e6e2d6] rounded-xl shadow-sm', isOpen && 'ring-2 ring-[#2d2a26]/10 border-[#2d2a26]/20')}>
         <button
           onClick={() => canPreview && setIsOpen(v => !v)}
-          className={clsx('w-full flex items-center gap-3 px-4 py-3', canPreview && 'hover:bg-slate-50')}
+          className={clsx('w-full flex items-center gap-3 px-4 py-3', canPreview && 'hover:bg-[#f5f5f0]')}
         >
           <div className="w-4 h-4 relative shrink-0">
             {card.isStreaming ? (
-              <div className="absolute inset-0 rounded-full border-2 border-slate-300 border-t-slate-900 animate-spin" />
+              <div className="absolute inset-0 rounded-full border-2 border-[#d6d2c9] border-t-[#2d2a26] animate-spin" />
             ) : (
               <CheckCircle2 className={clsx('w-4 h-4', config.icon)} />
             )}
           </div>
           <div className="flex-1 min-w-0 text-left">
-            <p className={clsx('text-sm font-medium truncate', card.isStreaming ? 'text-slate-900' : 'text-slate-600')}>
+            <p className={clsx('text-[13px] font-semibold truncate', card.isStreaming ? 'text-[#2d2a26]' : 'text-[#5c574f]')}>
               {card.isStreaming ? config.action : config.done}
             </p>
-            <p className="text-xs font-mono text-slate-500 truncate mt-0.5">{card.path}</p>
+            <p className="text-[10px] font-mono text-[#8c8579] truncate mt-0.5 opacity-70">{card.path}</p>
           </div>
           {canPreview && (
-            <ChevronDown className={clsx('w-4 h-4 text-slate-400 transition-transform shrink-0', isOpen && 'rotate-180')} />
+            <ChevronDown className={clsx('w-4 h-4 text-[#a6a095] transition-transform shrink-0', isOpen && 'rotate-180')} />
           )}
         </button>
 
         {isOpen && canPreview && (
-          <div className="border-t border-slate-200 bg-slate-50">
-            <div className="flex items-center gap-2 px-4 py-2 border-b border-slate-200 bg-slate-100">
-              <div className="flex gap-1">
-                {['#ff5f57', '#febc2e', '#28c840'].map(c => (
-                  <div key={c} className="w-2.5 h-2.5 rounded-full" style={{ background: c }} />
+          <div className="border-t border-[#e6e2d6] bg-[#f5f5f0]">
+            <div className="flex items-center gap-2 px-4 py-2 border-b border-[#e6e2d6] bg-[#efeee8]">
+              <div className="flex gap-1.5">
+                {['#e5e2d6', '#d6d2c9', '#c9c4b7'].map(c => (
+                  <div key={c} className="w-2.5 h-2.5 rounded-full border border-[#2d2a26]/5" style={{ background: c }} />
                 ))}
               </div>
-              <span className="text-xs font-mono ml-auto text-slate-600">{lang}</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest ml-auto text-[#8c8579]">{lang}</span>
             </div>
             <div className="overflow-y-auto py-2" style={{ maxHeight: card.isStreaming ? 180 : 260 }}>
               {card.content ? (
@@ -113,48 +113,50 @@ function FileCard({ card, index }: { card: FileChatCard; index: number }) {
                 <div className="flex items-center gap-2 px-4 py-3">
                   <div className="flex gap-0.5">
                     {[0, 80, 160].map(d => (
-                      <span key={d} className="w-1 h-1 rounded-full animate-bounce bg-purple-400" style={{ animationDelay: `${d}ms` }} />
+                      <span key={d} className="w-1 h-1 rounded-full animate-bounce bg-[#8c8579]" style={{ animationDelay: `${d}ms` }} />
                     ))}
                   </div>
-                  <span className="text-xs font-mono text-slate-500">waiting for code…</span>
+                  <span className="text-xs font-mono text-[#8c8579]">waiting for code…</span>
                 </div>
               )}
               {card.isStreaming && (
                 <div className="flex items-center gap-1 px-2 mt-0.5">
-                  <span className="select-none w-7 text-right mr-3 shrink-0 text-xs text-slate-400">&nbsp;</span>
-                  <span className="text-xs font-mono animate-pulse text-purple-700">▋</span>
+                  <span className="select-none w-7 text-right mr-3 shrink-0 text-xs text-[#a6a095]">&nbsp;</span>
+                  <span className="text-xs font-mono animate-pulse text-[#2d2a26]">▋</span>
                 </div>
               )}
               <div ref={codeEndRef} />
             </div>
           </div>
         )}
-      </Card>
+      </div>
     </div>
   )
 }
 
 function PlanBlock({ plan }: { plan: PlanStep[] }) {
   return (
-    <Card variant="default" className="overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-slate-200 bg-slate-50">
-        <ListTodo size={14} className="text-slate-500 shrink-0" />
-        <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">Execution Plan</span>
+    <div className="overflow-hidden bg-[#fbfaf7] border border-[#e6e2d6] rounded-xl shadow-sm">
+      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#e6e2d6] bg-[#f5f5f0]">
+        <div className="p-1 rounded bg-[#efeee8]">
+          <ListTodo size={12} className="text-[#5c574f] shrink-0" />
+        </div>
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[#8c8579]">Execution Plan</span>
       </div>
-      <CardContent className="px-4 py-3">
-        <div className="space-y-2">
-          {plan.slice(0, 8).map(step => (
+      <div className="px-4 py-3">
+        <div className="space-y-2.5">
+          {plan.slice(0, 10).map(step => (
             <div key={step.id} className="flex items-start gap-3">
               <div className="shrink-0 mt-0.5">
                 {step.status === 'done' && <CheckCircle2 size={16} className="text-green-500" />}
-                {step.status === 'running' && <Loader2 size={16} className="text-slate-900 animate-spin" />}
+                {step.status === 'running' && <Loader2 size={16} className="text-[#2d2a26] animate-spin" />}
                 {step.status === 'error' && <AlertTriangle size={16} className="text-red-400" />}
-                {step.status === 'pending' && <div className="w-4 h-4 rounded-full border-2 border-slate-300" />}
+                {step.status === 'pending' && <div className="w-4 h-4 rounded-full border-2 border-[#d6d2c9]" />}
               </div>
               <span className={clsx('text-sm leading-snug flex-1',
-                step.status === 'done' && 'text-slate-500 line-through',
-                step.status === 'running' && 'text-slate-900 font-medium',
-                step.status === 'pending' && 'text-slate-600',
+                step.status === 'done' && 'text-[#a6a095] line-through',
+                step.status === 'running' && 'text-[#2d2a26] font-medium',
+                step.status === 'pending' && 'text-[#5c574f]',
                 step.status === 'error' && 'text-red-600',
               )}>
                 {step.label}
@@ -162,8 +164,8 @@ function PlanBlock({ plan }: { plan: PlanStep[] }) {
             </div>
           ))}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -178,7 +180,7 @@ function MessageBubble({ message, showThinking, onToggleThinking, onPickSuggesti
   if (message.role === 'user') {
     return (
       <div className="flex justify-end msg-in">
-        <div className="max-w-[82%] bg-slate-900 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm leading-relaxed shadow-sm">
+        <div className="max-w-[85%] bg-[#2d2a26] text-[#fbfaf7] rounded-2xl rounded-tr-sm px-4 py-3 text-sm leading-relaxed shadow-md border border-[#2d2a26]">
           {message.content}
         </div>
       </div>
@@ -186,13 +188,11 @@ function MessageBubble({ message, showThinking, onToggleThinking, onPickSuggesti
   }
 
   return (
-    <div className="space-y-2 max-w-[96%] msg-in">
+    <div className="space-y-3 max-w-[98%] msg-in">
       {message.content?.trim() && (
-        <Card variant="default" className="px-4 py-3">
-          <CardContent className="text-sm text-slate-700 leading-relaxed">
-            {message.content}
-          </CardContent>
-        </Card>
+        <div className="bg-[#fbfaf7] border border-[#e6e2d6] rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-[#4a453e] leading-relaxed shadow-sm">
+          {message.content}
+        </div>
       )}
       {(message.fileCards?.length ?? 0) > 0 && (
         <div className="space-y-2">
@@ -215,23 +215,23 @@ function WelcomeScreen({ onSend }: { onSend: (m: string) => void }) {
   ]
 
   return (
-    <div className="py-8 px-4">
-      <div className="text-center mb-6">
-        <div className="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 shadow-md">
-          <Sparkles size={20} className="text-white" />
+    <div className="py-10 px-4">
+      <div className="text-center mb-10">
+        <div className="w-16 h-16 rounded-[24px] mx-auto mb-5 flex items-center justify-center bg-gradient-to-br from-[#3d3a35] to-[#24221f] shadow-xl ring-4 ring-[#efeee8]">
+          <Sparkles size={28} className="text-[#fbfaf7]" />
         </div>
-        <p className="font-semibold text-base text-slate-900 tracking-tight">What are we building?</p>
-        <p className="text-sm text-slate-600 mt-1">Describe your idea and I'll build it for you</p>
+        <p className="font-bold text-xl text-[#2d2a26] tracking-tight">What are we building?</p>
+        <p className="text-sm text-[#8c8579] mt-2 font-medium">Describe your idea and I'll build it for you</p>
       </div>
-      <div className="space-y-2">
+      <div className="space-y-3">
         {suggestions.map(s => (
           <button
             key={s.text}
             onClick={() => onSend(s.text)}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg border border-slate-200 bg-white text-left text-sm text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-all"
+            className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl border border-[#e6e2d6] bg-white text-left text-sm text-[#4a453e] hover:bg-[#fbfaf7] hover:border-[#2d2a26]/20 transition-all shadow-sm hover:shadow-md group"
           >
-            <span className="text-base shrink-0">{s.icon}</span>
-            <span className="leading-snug">{s.text}</span>
+            <span className="text-xl shrink-0 group-hover:scale-110 transition-transform">{s.icon}</span>
+            <span className="leading-snug font-medium">{s.text}</span>
           </button>
         ))}
       </div>
@@ -365,7 +365,9 @@ export function Chat() {
 
     setInput('')
     setStickToBottom(true)
-    if (textareaRef.current) textareaRef.current.style.height = 'auto'
+    if (textareaRef.current) {
+      textareaRef.current.style.height = '48px'
+    }
     await sendMessage(message)
     setAttachments(prev => {
       prev.forEach(a => a.previewUrl && URL.revokeObjectURL(a.previewUrl))
@@ -381,15 +383,15 @@ export function Chat() {
   }, [handleSubmit])
 
   return (
-    <div className="flex flex-col h-full bg-white border-l border-slate-200">
+    <div className="flex flex-col h-full bg-[#fbfaf7]">
       {/* Tabs */}
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as 'chat' | 'history')} className="flex flex-col h-full">
-        <div className="flex items-center justify-between h-12 border-b border-slate-200 shrink-0 px-2">
-          <TabsList className="gap-0 border-b-0">
-            <TabsTrigger value="chat" className="border-b-0">
+        <div className="flex items-center justify-between h-12 border-b border-[#e6e2d6] shrink-0 px-2">
+          <TabsList className="gap-0 border-b-0 bg-transparent">
+            <TabsTrigger value="chat" className="border-b-0 data-[state=active]:bg-[#fbfaf7] data-[state=active]:text-[#2d2a26]">
               <span>Chat</span>
             </TabsTrigger>
-            <TabsTrigger value="history" className="border-b-0">
+            <TabsTrigger value="history" className="border-b-0 data-[state=active]:bg-[#fbfaf7] data-[state=active]:text-[#2d2a26]">
               <History size={14} />
               <span>History</span>
             </TabsTrigger>
@@ -400,7 +402,7 @@ export function Chat() {
         <TabsContent value="chat" className="flex-1 flex flex-col overflow-hidden">
           <div
             ref={scrollerRef}
-            className="flex-1 overflow-y-auto px-4 py-4"
+            className="flex-1 overflow-y-auto px-4 py-4 space-y-4"
             onScroll={e => {
               if (isProgrammaticScroll.current) return
               const el = e.currentTarget
@@ -411,7 +413,7 @@ export function Chat() {
           >
             {messages.length === 0 && <WelcomeScreen onSend={sendMessage} />}
             {messages.map((msg, idx) => (
-              <div key={msg.id} className="mt-4">
+              <div key={msg.id}>
                 <MessageBubble
                   message={msg}
                   showThinking={expandedThinking[msg.id] ?? false}
@@ -422,32 +424,20 @@ export function Chat() {
                 />
               </div>
             ))}
-            {unseenCount > 0 && (
-              <button
-                onClick={() => {
-                  setStickToBottom(true)
-                  setUnseenCount(0)
-                  messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-                }}
-                className="sticky bottom-3 ml-auto mr-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white shadow-sm text-xs text-slate-600 hover:bg-slate-50 transition-colors"
-              >
-                ↓ {unseenCount} new{unseenCount === 1 ? '' : 's'}
-              </button>
-            )}
             <div ref={messagesEndRef} />
           </div>
 
           {/* Input */}
-          <div className="px-4 pb-4 pt-3 border-t border-slate-200 shrink-0">
-            <div className="rounded-lg border border-slate-200 bg-white focus-within:border-slate-400 focus-within:ring-2 focus-within:ring-slate-200 transition-all overflow-hidden">
+          <div className="px-4 pb-4 pt-3 border-t border-[#e6e2d6] shrink-0 bg-[#fbfaf7]">
+            <div className="rounded-2xl border border-[#e6e2d6] bg-white focus-within:border-[#2d2a26]/30 focus-within:ring-4 focus-within:ring-[#2d2a26]/5 transition-all overflow-hidden shadow-sm">
               {attachments.length > 0 && (
-                <div className="px-4 pt-3 flex flex-wrap gap-2 border-b border-slate-200 bg-slate-50">
+                <div className="px-4 pt-3 flex flex-wrap gap-2 border-b border-[#e6e2d6] bg-[#f5f5f0]">
                   {attachments.map(a => (
-                    <div key={a.id} className="group relative rounded-lg overflow-hidden shrink-0 border border-slate-200 shadow-sm">
+                    <div key={a.id} className="group relative rounded-lg overflow-hidden shrink-0 border border-[#e6e2d6] shadow-sm">
                       {a.kind === 'image' && a.previewUrl ? (
                         <img src={a.previewUrl} alt={a.file.name} className="w-12 h-12 object-cover rounded-md" />
                       ) : (
-                        <div className="w-12 h-12 flex items-center justify-center text-xs font-semibold text-slate-600 bg-slate-100 rounded-md">
+                        <div className="w-12 h-12 flex items-center justify-center text-xs font-semibold text-[#5c574f] bg-[#efeee8] rounded-md">
                           {a.file.name.split('.').pop()?.toUpperCase() || 'FILE'}
                         </div>
                       )}
@@ -459,7 +449,6 @@ export function Chat() {
                       </button>
                     </div>
                   ))}
-                  <span className="text-xs font-medium text-slate-500 flex items-center px-1">{attachments.length}/20</span>
                 </div>
               )}
               <textarea
@@ -470,12 +459,12 @@ export function Chat() {
                 placeholder="Describe what you want to create…"
                 rows={1}
                 disabled={!permissions.acceptInput}
-                className="w-full bg-transparent resize-none focus:outline-none px-4 pt-4 pb-3 text-sm text-slate-900 placeholder:text-slate-400 font-medium"
-                style={{ minHeight: 48, maxHeight: 160, lineHeight: 1.5 }}
+                className="w-full bg-transparent resize-none focus:outline-none px-4 pt-4 pb-3 text-[14px] text-[#2d2a26] placeholder:text-[#a6a095] font-medium leading-relaxed"
+                style={{ minHeight: 48, maxHeight: 200 }}
                 onInput={e => {
                   const el = e.currentTarget
                   el.style.height = 'auto'
-                  el.style.height = `${Math.min(el.scrollHeight, 160)}px`
+                  el.style.height = `${Math.min(el.scrollHeight, 200)}px`
                 }}
               />
               <div className="flex items-center justify-between px-4 pb-3">
@@ -489,32 +478,32 @@ export function Chat() {
                   />
                   <button
                     onClick={() => uploadInputRef.current?.click()}
-                    className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition-all"
+                    className="w-8 h-8 flex items-center justify-center rounded-lg text-[#8c8579] hover:bg-[#f5f5f0] hover:text-[#2d2a26] transition-all"
                   >
-                    <ImagePlus size={16} strokeWidth={1.8} />
+                    <ImagePlus size={18} strokeWidth={1.5} />
                   </button>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-slate-400 font-medium">Enter</span>
+                <div className="flex items-center gap-3">
+                  <span className="text-[10px] text-[#a6a095] font-bold uppercase tracking-widest hidden sm:block">Press Enter</span>
                   {isLoading ? (
                     <button
                       onClick={stop}
-                      className="flex items-center justify-center w-8 h-8 rounded-lg text-white bg-red-500 hover:bg-red-600 transition-all shadow-sm"
+                      className="flex items-center justify-center w-9 h-9 rounded-xl text-white bg-red-500 hover:bg-red-600 transition-all shadow-md active:scale-95"
                     >
-                      <StopCircle size={16} strokeWidth={1.8} />
+                      <StopCircle size={18} strokeWidth={1.5} />
                     </button>
                   ) : (
                     <button
                       onClick={handleSubmit}
                       disabled={!input.trim()}
                       className={clsx(
-                        'flex items-center justify-center w-8 h-8 rounded-lg font-semibold transition-all shadow-sm',
+                        'flex items-center justify-center w-9 h-9 rounded-xl font-semibold transition-all shadow-md active:scale-95',
                         input.trim()
-                          ? 'bg-slate-900 text-white hover:bg-slate-800 scale-100'
-                          : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                          ? 'bg-[#2d2a26] text-[#fbfaf7] hover:bg-[#3d3a35]'
+                          : 'bg-[#efeee8] text-[#a6a095] cursor-not-allowed shadow-none'
                       )}
                     >
-                      <Send size={16} strokeWidth={2} />
+                      <Send size={18} strokeWidth={1.5} />
                     </button>
                   )}
                 </div>

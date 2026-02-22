@@ -22,7 +22,7 @@
   }
 
   body {
-    @apply bg-white text-slate-900 font-sans antialiased overflow-hidden;
+    @apply bg-[#fbfaf7] text-[#2d2a26] font-sans antialiased overflow-hidden;
     font-size: 13px;
     line-height: 1.5;
     letter-spacing: -0.005em;
@@ -46,11 +46,11 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-slate-300 rounded-full;
+    @apply bg-[#d6d2c9] rounded-full;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-slate-400;
+    @apply bg-[#c9c4b7];
   }
 
   /* Selection styling */
@@ -68,15 +68,15 @@
   .monaco-editor,
   .monaco-editor .margin,
   .monaco-editor-background {
-    background-color: #ffffff !important;
+    background-color: #1e1e1e !important;
   }
 
   .monaco-editor .line-numbers {
-    color: #cbd5e1 !important;
+    color: #4b5563 !important;
   }
 
   .monaco-editor .current-line {
-    background-color: #f1f5f9 !important;
+    background-color: #2a2d2e !important;
   }
 
   /* XTerm Terminal */
@@ -86,15 +86,15 @@
 
   .xterm-viewport {
     overflow-y: auto !important;
-    background: #ffffff !important;
+    background: #1e1e1e !important;
   }
 
   .xterm-screen {
-    background: #ffffff !important;
+    background: #1e1e1e !important;
   }
 
   .xterm-cursor {
-    background-color: #0f172a !important;
+    background-color: #aeafad !important;
   }
 
   /* Input styling */

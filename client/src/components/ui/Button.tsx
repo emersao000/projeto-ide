@@ -11,10 +11,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const baseStyles = 'font-medium rounded-lg transition-colors duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed';
     
     const variantStyles = {
-      primary: 'bg-slate-800 text-white hover:bg-slate-700',
-      secondary: 'bg-slate-200 text-slate-900 hover:bg-slate-300',
-      outline: 'border border-slate-300 text-slate-900 hover:bg-slate-50',
-      ghost: 'text-slate-700 hover:bg-slate-100',
+      primary: 'bg-[#2d2a26] text-[#fbfaf7] hover:bg-[#3d3a35] shadow-sm',
+      secondary: 'bg-[#efeee8] text-[#2d2a26] hover:bg-[#e6e2d6]',
+      outline: 'border border-[#e6e2d6] text-[#5c574f] hover:bg-[#f5f5f0] shadow-sm',
+      ghost: 'text-[#8c8579] hover:bg-[#f5f5f0] hover:text-[#2d2a26]',
     };
 
     const sizeStyles = {

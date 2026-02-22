@@ -173,52 +173,51 @@ export function Editor() {
   )
 
   if (openFiles.length === 0 || !activeFile) return (
-    <div className="flex flex-col items-center justify-center h-full bg-slate-50 gap-3">
+    <div className="flex flex-col items-center justify-center h-full bg-[#1e1e1e] gap-3">
       {showQuickOpen && <QuickOpenDialog />}
-      <FileCode size={32} className="text-slate-400" />
-      <p className="text-sm font-medium text-slate-700">No file open</p>
-      <p className="text-xs text-slate-500">Select a file or press Ctrl/Cmd + P</p>
+      <FileCode size={32} className="text-[#3d3a35]" />
+      <p className="text-sm font-medium text-[#8c8579]">No file open</p>
+      <p className="text-xs text-[#5c574f]">Select a file or press Ctrl/Cmd + P</p>
     </div>
   )
 
   return (
-    <div className="flex flex-col h-full bg-white">
+    <div className="flex flex-col h-full bg-[#1e1e1e]">
       {showQuickOpen && <QuickOpenDialog />}
 
       {/* Tabs */}
-      <div className="flex items-center overflow-x-auto shrink-0 bg-white border-b border-slate-200">
+      <div className="flex items-center overflow-x-auto shrink-0 bg-[#252526] border-b border-[#1e1e1e]">
         {openFiles.map(filePath => {
           const fileName = filePath.split('/').pop() || filePath
           const isActive = filePath === activeFile
           const fileColor = getFileColor(filePath)
-          
+
           return (
-            <div 
-              key={filePath} 
+            <div
+              key={filePath}
               onClick={() => setActiveFile(filePath)}
-              className={`group flex items-center gap-2 px-4 h-11 shrink-0 cursor-pointer border-r border-slate-200 transition-colors ${
-                isActive 
-                  ? 'bg-white border-b-2' 
-                  : 'text-slate-600 hover:bg-slate-50'
-              }`}
-              style={{ borderBottomColor: isActive ? fileColor : 'transparent' }}>
-              <span 
-                className="w-2 h-2 rounded-full shrink-0" 
-                style={{ background: fileColor, opacity: isActive ? 1 : 0.5 }} 
+              className={`group flex items-center gap-2 px-4 h-10 shrink-0 cursor-pointer border-r border-[#1e1e1e] transition-colors ${
+                isActive
+                  ? 'bg-[#1e1e1e]'
+                  : 'text-[#969696] hover:bg-[#2a2d2e]'
+              }`}>
+              <span
+                className="w-1.5 h-1.5 rounded-full shrink-0"
+                style={{ background: fileColor, opacity: isActive ? 1 : 0.5 }}
               />
-              <span className={`text-sm whitespace-nowrap ${
-                isActive 
-                  ? 'text-slate-900 font-medium' 
-                  : 'text-slate-600'
+              <span className={`text-[13px] whitespace-nowrap ${
+                isActive
+                  ? 'text-[#cccccc]'
+                  : 'text-[#969696]'
               }`}>
                 {fileName}
               </span>
-              <button 
-                onClick={e => { 
+              <button
+                onClick={e => {
                   e.stopPropagation()
-                  closeFile(filePath) 
+                  closeFile(filePath)
                 }}
-                className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-slate-600 transition-all -mr-1">
+                className="opacity-0 group-hover:opacity-100 text-[#969696] hover:text-[#cccccc] transition-all -mr-1">
                 <X size={14} />
               </button>
             </div>
@@ -227,11 +226,11 @@ export function Editor() {
       </div>
 
       {/* Breadcrumb */}
-      <div className="flex items-center gap-1 px-4 h-8 shrink-0 border-b border-slate-200 bg-slate-50">
+      <div className="flex items-center gap-1 px-4 h-8 shrink-0 border-b border-[#1e1e1e] bg-[#1e1e1e]">
         {activeFile.split('/').map((part, i, arr) => (
-          <span key={i} className="flex items-center gap-1 text-xs">
-            {i > 0 && <span className="text-slate-400">›</span>}
-            <span className={i === arr.length - 1 ? 'text-slate-700 font-medium' : 'text-slate-500'}>
+          <span key={i} className="flex items-center gap-1 text-[11px]">
+            {i > 0 && <span className="text-[#676767]">›</span>}
+            <span className={i === arr.length - 1 ? 'text-[#cccccc] font-medium' : 'text-[#8c8c8c]'}>
               {part}
             </span>
           </span>
@@ -239,17 +238,17 @@ export function Editor() {
       </div>
 
       {/* Editor */}
-      <div className="flex-1 min-h-0 bg-white">
+      <div className="flex-1 min-h-0 bg-[#1e1e1e]">
         <MonacoEditor
           key={activeFile}
           defaultLanguage={getLanguage(activeFile)}
           value={files[activeFile] || ''}
-          onChange={v => { 
-            if (activeFile && v !== undefined) 
-              updateFile(activeFile, v) 
+          onChange={v => {
+            if (activeFile && v !== undefined)
+              updateFile(activeFile, v)
           }}
           onMount={onEditorMount}
-          theme="vs"
+          theme="vs-dark"
           options={{
             fontSize: 13,
             fontFamily: "'JetBrains Mono', 'Cascadia Code', monospace",
@@ -265,7 +264,6 @@ export function Editor() {
             smoothScrolling: true,
             padding: { top: 16, bottom: 16 },
             scrollbar: { verticalScrollbarSize: 3, horizontalScrollbarSize: 3 },
-            background: 0xffffff,
           }}
         />
       </div>
