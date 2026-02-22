@@ -8,11 +8,11 @@ interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
   ({ variant = 'default', size = 'sm', className = '', ...props }, ref) => {
     const variantStyles = {
-      default: 'bg-slate-200 text-slate-900',
-      success: 'bg-green-100 text-green-800',
-      warning: 'bg-yellow-100 text-yellow-800',
-      error: 'bg-red-100 text-red-800',
-      info: 'bg-blue-100 text-blue-800',
+      default: 'bg-[#efeee8] text-[#2d2a26] border border-[#e6e2d6]',
+      success: 'bg-[#dcfce7] text-[#166534] border border-[#bbf7d0]',
+      warning: 'bg-[#fef9c3] text-[#854d0e] border border-[#fef08a]',
+      error: 'bg-[#fee2e2] text-[#991b1b] border border-[#fecaca]',
+      info: 'bg-[#efeee8] text-[#5c574f] border border-[#e6e2d6]',
     };
 
     const sizeStyles = {

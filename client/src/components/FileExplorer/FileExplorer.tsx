@@ -47,26 +47,26 @@ function FileTreeNode({
   if (node.type === 'directory') {
     return (
       <div>
-        <button 
+        <button
           onClick={() => setIsOpen(v => !v)}
-          className="w-full flex items-center gap-1.5 py-1 px-2 rounded-md hover:bg-slate-100 transition-colors text-slate-600 text-[12px] font-medium"
+          className="w-full flex items-center gap-1.5 py-1 px-2 rounded-md hover:bg-[#efeee8] transition-colors text-[#5c574f] text-[12px] font-medium"
           style={{ paddingLeft }}>
           {isOpen
-            ? <ChevronDown size={12} className="text-slate-400 shrink-0" />
-            : <ChevronRight size={12} className="text-slate-400 shrink-0" />}
+            ? <ChevronDown size={12} className="text-[#a6a095] shrink-0" />
+            : <ChevronRight size={12} className="text-[#a6a095] shrink-0" />}
           {isOpen
-            ? <FolderOpen size={13} className="text-amber-600 shrink-0" />
-            : <Folder size={13} className="text-amber-600 shrink-0" />}
-          <span className="truncate text-slate-700">{node.name}</span>
+            ? <FolderOpen size={13} className="text-[#d97706] shrink-0" />
+            : <Folder size={13} className="text-[#d97706] shrink-0" />}
+          <span className="truncate text-[#2d2a26]">{node.name}</span>
         </button>
         {isOpen && node.children?.map(c => (
-          <FileTreeNode 
-            key={c.path} 
-            node={c} 
+          <FileTreeNode
+            key={c.path}
+            node={c}
             depth={depth + 1}
-            onSelect={onSelect} 
-            activeFile={activeFile} 
-            newFiles={newFiles} 
+            onSelect={onSelect}
+            activeFile={activeFile}
+            newFiles={newFiles}
           />
         ))}
       </div>
@@ -74,19 +74,19 @@ function FileTreeNode({
   }
 
   return (
-    <button 
+    <button
       onClick={() => onSelect(node.path)}
       className={`w-full flex items-center gap-2 py-1 px-2 rounded-md transition-colors text-[12px] ${
-        isActive 
-          ? 'bg-slate-100 text-slate-900 font-medium' 
-          : isNew 
-          ? 'bg-green-50 text-green-700' 
-          : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+        isActive
+          ? 'bg-[#efeee8] text-[#2d2a26] font-semibold'
+          : isNew
+          ? 'bg-green-50 text-green-700'
+          : 'text-[#5c574f] hover:bg-[#f5f5f0] hover:text-[#2d2a26]'
       }`}
       style={{ paddingLeft: `${12 + depth * 14 + 17}px` }}>
       <FileExtensionBadge name={node.name} />
       <span className="flex-1 truncate text-left">{node.name}</span>
-      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-slate-900 shrink-0" />}
+      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#2d2a26] shrink-0" />}
       {isNew && !isActive && <span className="w-1.5 h-1.5 rounded-full bg-green-400 shrink-0" />}
     </button>
   )
@@ -129,10 +129,10 @@ export function FileExplorer() {
   }, [])
 
   return (
-    <div className="h-full flex flex-col bg-white border-r border-slate-200">
+    <div className="h-full flex flex-col bg-[#fbfaf7] border-r border-[#e6e2d6]">
       {/* Header */}
-      <div className="flex items-center h-12 px-4 gap-3 border-b border-slate-200 shrink-0">
-        <span className="flex-1 text-xs font-semibold text-slate-500 uppercase tracking-wider truncate">
+      <div className="flex items-center h-12 px-4 gap-3 border-b border-[#e6e2d6] shrink-0 bg-[#fbfaf7]">
+        <span className="flex-1 text-[10px] font-bold text-[#8c8579] uppercase tracking-widest truncate">
           {projectName || 'Files'}
         </span>
         {newFiles.size > 0 && (
@@ -140,10 +140,10 @@ export function FileExplorer() {
             +{newFiles.size}
           </Badge>
         )}
-        <button 
+        <button
           onClick={() => setShowSearch(v => !v)}
-          className={`w-6 h-6 flex items-center justify-center rounded-md transition-colors ${
-            showSearch ? 'bg-slate-100 text-slate-900' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-700'
+          className={`w-7 h-7 flex items-center justify-center rounded-lg transition-colors ${
+            showSearch ? 'bg-[#efeee8] text-[#2d2a26]' : 'text-[#8c8579] hover:bg-[#efeee8] hover:text-[#5c574f]'
           }`}>
           <Search size={14} />
         </button>
@@ -151,31 +151,31 @@ export function FileExplorer() {
 
       {/* Search */}
       {showSearch && (
-        <div className="px-3 py-2 border-b border-slate-200 shrink-0 bg-slate-50">
-          <input 
-            value={searchQuery} 
-            onChange={e => setSearchQuery(e.target.value)} 
+        <div className="px-3 py-2 border-b border-[#e6e2d6] shrink-0 bg-[#f5f5f0]">
+          <input
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search files…"
             autoFocus
-            className="w-full px-3 py-2 rounded-md border border-slate-200 bg-white text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent transition-all"
+            className="w-full px-3 py-1.5 rounded-lg border border-[#e6e2d6] bg-white text-sm text-[#2d2a26] placeholder-[#a6a095] outline-none focus:ring-4 focus:ring-[#2d2a26]/5 transition-all"
           />
           {searchQuery.trim().length >= 2 && (
             <div className="mt-2 max-h-40 overflow-y-auto space-y-0.5">
               {searchResults.length === 0
-                ? <p className="text-xs text-slate-500 px-2 py-1">No results found</p>
+                ? <p className="text-[10px] text-[#8c8579] px-2 py-1">No results found</p>
                 : searchResults.map((r, i) => (
-                  <button 
-                    key={i} 
-                    onClick={() => { 
+                  <button
+                    key={i}
+                    onClick={() => {
                       setActiveFile(r.path)
                       eventBus.emit(IDE_EVENTS.OPEN_FILE_AT, { path: r.path, line: r.line })
                     }}
-                    className="w-full text-left px-2 py-1.5 rounded hover:bg-slate-100 text-xs transition-colors">
+                    className="w-full text-left px-2 py-1.5 rounded-lg hover:bg-[#efeee8] text-xs transition-colors group">
                     <div className="flex justify-between gap-2 mb-0.5">
-                      <span className="text-slate-900 truncate font-medium">{r.path}</span>
-                      <span className="text-slate-500 shrink-0">:{r.line}</span>
+                      <span className="text-[#2d2a26] truncate font-semibold">{r.path}</span>
+                      <span className="text-[#8c8579] shrink-0 font-mono">:{r.line}</span>
                     </div>
-                    <div className="text-slate-600 truncate text-xs">{r.preview}</div>
+                    <div className="text-[#5c574f] truncate text-[11px] opacity-70">{r.preview}</div>
                   </button>
                 ))
               }

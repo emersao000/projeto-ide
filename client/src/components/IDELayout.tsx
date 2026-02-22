@@ -113,24 +113,24 @@ export function IDELayout() {
   const statusInfo = statusConfig[status] || statusConfig.ready
 
   const viewOptions: { id: ViewMode; icon: React.ReactNode; label: string }[] = [
-    { id: 'code', icon: <Code2 size={14} />, label: 'Code' },
-    { id: 'split', icon: <LayoutPanelLeft size={14} />, label: 'Split' },
-    { id: 'preview', icon: <Eye size={14} />, label: 'Preview' },
+    { id: 'code', icon: <Code2 size={14} strokeWidth={2.5} />, label: 'Code' },
+    { id: 'split', icon: <LayoutPanelLeft size={14} strokeWidth={2.5} />, label: 'Split' },
+    { id: 'preview', icon: <Eye size={14} strokeWidth={2.5} />, label: 'Preview' },
   ]
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-slate-50">
+    <div className="flex h-screen w-screen overflow-hidden bg-[#f5f5f2]">
       {/* Chat Sidebar */}
-      <aside className="flex flex-col shrink-0 bg-white border-r border-slate-200" style={{ width: chatWidth }}>
+      <aside className="flex flex-col shrink-0 bg-[#fbfaf7] border-r border-[#e6e2d6]" style={{ width: chatWidth }}>
         {/* Header */}
-        <div className="flex items-center justify-between h-14 px-4 bg-white border-b border-slate-200 shrink-0">
+        <div className="flex items-center justify-between h-14 px-4 bg-[#fbfaf7] border-b border-[#e6e2d6] shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-gradient-to-br from-slate-800 to-slate-900 shadow-sm">
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-gradient-to-br from-[#3d3a35] to-[#24221f] shadow-sm">
               <Zap size={16} color="#fff" strokeWidth={2.5} />
             </div>
             <div>
-              <span className="font-bold text-slate-900 tracking-tight text-sm block">IDE</span>
-              <span className="text-xs text-slate-500 font-medium">Builder</span>
+              <span className="font-bold text-[#2d2a26] tracking-tight text-sm block">IDE</span>
+              <span className="text-[10px] text-[#8c8579] font-bold uppercase tracking-wider">Builder</span>
             </div>
           </div>
           {isRunning && (
@@ -149,21 +149,21 @@ export function IDELayout() {
 
       {/* Resizer */}
       <div
-        className="w-px bg-slate-200 hover:bg-slate-400 shrink-0 cursor-col-resize transition-colors"
+        className="w-px bg-[#e6e2d6] hover:bg-[#c9c4b7] shrink-0 cursor-col-resize transition-colors"
         onMouseDown={startDrag('chat')}
       />
 
       {/* Main IDE */}
-      <div className="flex flex-col flex-1 min-w-0 bg-white">
+      <div className="flex flex-col flex-1 min-w-0 bg-[#fbfaf7]">
         {/* Toolbar */}
-        <div className="flex items-center gap-3 h-14 px-4 border-b border-slate-200 bg-white shrink-0">
+        <div className="flex items-center gap-3 h-14 px-4 border-b border-[#e6e2d6] bg-[#fbfaf7] shrink-0">
           {/* Explorer Toggle */}
           <button
             onClick={() => setShowExplorer(v => !v)}
             className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all ${
               showExplorer
-                ? 'bg-slate-100 text-slate-900'
-                : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600'
+                ? 'bg-[#efeee8] text-[#2d2a26]'
+                : 'text-[#a6a095] hover:bg-[#efeee8] hover:text-[#5c574f]'
             }`}
           >
             <LayoutPanelLeft size={16} strokeWidth={1.5} />
@@ -171,15 +171,15 @@ export function IDELayout() {
 
           {/* View Mode Selector */}
           <div className="flex-1 flex justify-center">
-            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200 shadow-sm">
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#efeee8] border border-[#e6e2d6]/50">
               {viewOptions.map(option => (
                 <button
                   key={option.id}
                   onClick={() => setViewMode(option.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                     viewMode === option.id
-                      ? 'bg-white text-slate-900 shadow-sm border border-slate-200'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                      ? 'bg-white text-[#2d2a26] shadow-sm border border-[#e6e2d6]'
+                      : 'text-[#8c8579] hover:text-[#2d2a26] hover:bg-[#f5f5f2]'
                   }`}
                 >
                   {option.icon}
@@ -194,6 +194,7 @@ export function IDELayout() {
             <Button
               size="sm"
               variant="outline"
+              className="border-[#e6e2d6] text-[#5c574f] hover:bg-[#f5f5f2]"
               onClick={() => void undoLast()}
               disabled={!undoStack?.length}
             >
@@ -204,38 +205,47 @@ export function IDELayout() {
             <Button
               size="sm"
               variant={autopilotEnabled ? 'primary' : 'outline'}
+              className={autopilotEnabled ? '' : 'border-[#e6e2d6] text-[#5c574f] hover:bg-[#f5f5f2]'}
               onClick={() => setAutopilotEnabled(!autopilotEnabled)}
             >
               <Bot size={14} strokeWidth={1.8} />
               Autopilot
-              <span className={`w-2 h-2 rounded-full shrink-0 ${autopilotEnabled ? 'bg-green-400' : 'bg-slate-300'}`} />
+              <span className={`w-2 h-2 rounded-full shrink-0 ${autopilotEnabled ? 'bg-green-400' : 'bg-[#d6d2c9]'}`} />
             </Button>
 
-            <Button size="sm" variant="outline" onClick={downloadZip}>
-              <Download size={14} strokeWidth={1.8} />
-              Download
+            <Button
+              size="sm"
+              variant="outline"
+              className="border-[#e6e2d6] text-[#5c574f] hover:bg-[#f5f5f2] group overflow-hidden relative"
+              onClick={downloadZip}
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+              <div className="p-1 rounded bg-[#f5f5f2] group-hover:bg-[#efeee8] transition-colors mr-1 relative">
+                <Download size={14} strokeWidth={2.5} className="text-[#2d2a26]" />
+              </div>
+              <span className="relative">Download</span>
             </Button>
 
             {/* Status */}
-            <div className="flex items-center gap-2 pl-3 border-l border-slate-200">
+            <div className="flex items-center gap-2 pl-3 border-l border-[#e6e2d6]">
               <span
                 className={`w-2.5 h-2.5 rounded-full shrink-0 ${statusInfo.color} ${statusInfo.pulse ? 'animate-pulse' : ''}`}
               />
-              <span className="text-xs font-semibold text-slate-600">{statusInfo.label}</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#8c8579]">{statusInfo.label}</span>
             </div>
           </div>
         </div>
 
         {/* Content */}
-        <div className="flex flex-1 min-h-0">
+        <div className="flex flex-1 min-h-0 bg-[#f5f5f2]">
           {/* File Explorer */}
           {showExplorer && (viewMode === 'code' || viewMode === 'split') && (
             <>
-              <div className="shrink-0 border-r border-slate-200 bg-white" style={{ width: explorerWidth }}>
+              <div className="shrink-0 border-r border-[#e6e2d6] bg-[#fbfaf7]" style={{ width: explorerWidth }}>
                 <FileExplorer />
               </div>
               <div
-                className="w-px bg-slate-200 hover:bg-slate-400 shrink-0 cursor-col-resize transition-colors"
+                className="w-px bg-[#e6e2d6] hover:bg-[#c9c4b7] shrink-0 cursor-col-resize transition-colors"
                 onMouseDown={startDrag('explorer')}
               />
             </>
@@ -244,22 +254,22 @@ export function IDELayout() {
           {/* Editor + Terminal */}
           {(viewMode === 'code' || viewMode === 'split') && (
             <div className="flex flex-col flex-1 min-w-0 min-h-0">
-              <div className="flex-1 min-h-0">
+              <div className="flex-1 min-h-0 bg-[#1e1e1e]">
                 <Editor />
               </div>
-              <div className="h-48 shrink-0 border-t border-slate-200">
+              <div className="h-48 shrink-0 border-t border-[#e6e2d6]">
                 <Terminal />
               </div>
             </div>
           )}
 
           {/* Split Divider */}
-          {viewMode === 'split' && <div className="w-px bg-slate-200 shrink-0" />}
+          {viewMode === 'split' && <div className="w-px bg-[#e6e2d6] shrink-0" />}
 
           {/* Preview */}
           {(viewMode === 'preview' || viewMode === 'split') && (
             <div
-              className={`flex flex-col min-w-0 min-h-0 ${viewMode === 'split' ? 'w-[42%] shrink-0' : 'flex-1'}`}
+              className={`flex flex-col min-w-0 min-h-0 bg-white ${viewMode === 'split' ? 'w-[42%] shrink-0' : 'flex-1'}`}
             >
               <Preview />
             </div>

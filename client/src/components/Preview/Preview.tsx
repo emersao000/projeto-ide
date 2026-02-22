@@ -113,53 +113,52 @@ export function Preview() {
   ]
 
   return (
-    <div className="flex flex-col h-full bg-slate-100">
+    <div className="flex flex-col h-full bg-[#f5f5f2]">
       {/* Toolbar */}
-      <div className="flex items-center gap-2 h-12 px-3 border-b border-slate-200 bg-white shrink-0">
-        <Globe size={14} className="text-slate-500 shrink-0" />
+      <div className="flex items-center gap-2 h-12 px-3 border-b border-[#e6e2d6] bg-[#fbfaf7] shrink-0">
+        <Globe size={14} className="text-[#8c8579] shrink-0" />
 
         {/* URL bar */}
-        <div className="flex flex-1 items-center gap-2 h-8 px-3 rounded-lg bg-slate-50 border border-slate-200 min-w-0">
+        <div className="flex flex-1 items-center gap-2 h-8 px-3 rounded-lg bg-[#f5f5f0] border border-[#e6e2d6] min-w-0">
           {status === 'loading' && (
-            <Loader2 size={12} className="text-slate-900 shrink-0 animate-spin" />
+            <Loader2 size={12} className="text-[#2d2a26] shrink-0 animate-spin" />
           )}
-          <span className="text-xs font-mono text-slate-500 truncate">
+          <span className="text-[10px] font-mono text-[#8c8579] truncate">
             {url || 'Waiting for dev server…'}
           </span>
         </div>
 
         {/* Device selector */}
-        <div className="flex items-center gap-0.5 p-1 bg-white border border-slate-200 rounded-lg shrink-0">
+        <div className="flex items-center gap-0.5 p-1 bg-[#fbfaf7] border border-[#e6e2d6] rounded-xl shrink-0">
           {deviceButtons.map(({ id, icon: Icon }) => (
             <button
               key={id}
               onClick={() => setDevice(id)}
               title={id.charAt(0).toUpperCase() + id.slice(1)}
-              className={`flex items-center justify-center w-7 h-7 rounded transition-colors ${
+              className={`flex items-center justify-center w-7 h-7 rounded-lg transition-colors ${
                 device === id
-                  ? 'bg-slate-100 text-slate-900'
-                  : 'text-slate-400 hover:text-slate-600'
+                  ? 'bg-[#efeee8] text-[#2d2a26]'
+                  : 'text-[#a6a095] hover:text-[#5c574f]'
               }`}>
               <Icon size={14} />
             </button>
           ))}
         </div>
 
-        <Button
-          size="sm"
-          variant="ghost"
+        <button
           onClick={handleReload}
           disabled={!url}
-          className="!px-2">
+          className="w-8 h-8 flex items-center justify-center rounded-lg text-[#8c8579] hover:bg-[#efeee8] hover:text-[#2d2a26] transition-all"
+        >
           <RefreshCw size={14} />
-        </Button>
+        </button>
 
         {url && (
           <a
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center w-7 h-7 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors">
+            className="flex items-center justify-center w-8 h-8 rounded-lg text-[#8c8579] hover:bg-[#efeee8] hover:text-[#2d2a26] transition-all">
             <ExternalLink size={14} />
           </a>
         )}
